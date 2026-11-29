@@ -46,6 +46,8 @@ If you're presenting a paper at the next lecture, please check in with Prof. Hu 
 
 **2-Min Lightning Talks Schedule:** <a href="https://docs.google.com/spreadsheets/d/1ZHKNxOin425uS8t-w5yS3Xkq7lK3x4Zz/edit?usp=sharing&ouid=106257093638235710746&rtpof=true&sd=true" target="_blank">Google Sheet</a> · <a href="https://www.youtube.com/watch?v=2ZRGxWknENg" target="_blank">Example Talk</a>
 
+**Final Oral Presentation (In-Person):** <a href="https://docs.google.com/spreadsheets/d/1Mgb6YAFR_z7PcIZg9wL90IR_9rXx6B2f/edit?usp=sharing&ouid=106257093638235710746&rtpof=true&sd=true" target="_blank">Schedule</a> · <a href="https://wse.zoom.us/my/haiminhu" target="_blank">Zoom Link</a>
+
 
 ## Course Description
 
