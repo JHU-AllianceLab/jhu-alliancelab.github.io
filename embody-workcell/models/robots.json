@@ -1,0 +1,461 @@
+{
+  "robots": [
+    {
+      "name": "human_left",
+      "prefix": "human_left_",
+      "kind": "Franka FR3 with Franka Hand",
+      "arm_joint_names": [
+        "human_left_fr3_joint1",
+        "human_left_fr3_joint2",
+        "human_left_fr3_joint3",
+        "human_left_fr3_joint4",
+        "human_left_fr3_joint5",
+        "human_left_fr3_joint6",
+        "human_left_fr3_joint7"
+      ],
+      "arm_actuator_names": [
+        "human_left_fr3_joint1",
+        "human_left_fr3_joint2",
+        "human_left_fr3_joint3",
+        "human_left_fr3_joint4",
+        "human_left_fr3_joint5",
+        "human_left_fr3_joint6",
+        "human_left_fr3_joint7"
+      ],
+      "gripper_joint_names": [
+        "human_left_finger_joint1",
+        "human_left_finger_joint2"
+      ],
+      "gripper_actuator_names": [
+        "human_left_gripper1",
+        "human_left_gripper2"
+      ],
+      "gripper_open_ctrl": [
+        0.04,
+        0.04
+      ],
+      "gripper_closed_ctrl": [
+        0.0,
+        0.0
+      ],
+      "tcp_site": "human_left_tcp",
+      "base_body": "human_left_base",
+      "base_position": [
+        -0.38,
+        -0.68,
+        0.74
+      ],
+      "base_quaternion": [
+        0.7071067811865476,
+        0,
+        0,
+        0.7071067811865475
+      ],
+      "home_joint_positions": [
+        -0.8924110024783526,
+        -0.13450866142165374,
+        0.8776267345750709,
+        -2.2985387162893733,
+        0.12908440173520694,
+        2.2085820225969437,
+        2.2597053623788694
+      ],
+      "home_tcp_position": [
+        -0.37998083099848207,
+        -0.18010564168621937,
+        1.020031549768925
+      ],
+      "home_target_error": 0.00011190623041495606,
+      "arm_qpos_indices": [
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41
+      ],
+      "arm_dof_indices": [
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36
+      ],
+      "arm_actuator_ids": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "gripper_actuator_ids": [
+        7,
+        8
+      ],
+      "tcp_site_id": 1
+    },
+    {
+      "name": "human_right",
+      "prefix": "human_right_",
+      "kind": "Franka FR3 with Franka Hand",
+      "arm_joint_names": [
+        "human_right_fr3_joint1",
+        "human_right_fr3_joint2",
+        "human_right_fr3_joint3",
+        "human_right_fr3_joint4",
+        "human_right_fr3_joint5",
+        "human_right_fr3_joint6",
+        "human_right_fr3_joint7"
+      ],
+      "arm_actuator_names": [
+        "human_right_fr3_joint1",
+        "human_right_fr3_joint2",
+        "human_right_fr3_joint3",
+        "human_right_fr3_joint4",
+        "human_right_fr3_joint5",
+        "human_right_fr3_joint6",
+        "human_right_fr3_joint7"
+      ],
+      "gripper_joint_names": [
+        "human_right_finger_joint1",
+        "human_right_finger_joint2"
+      ],
+      "gripper_actuator_names": [
+        "human_right_gripper1",
+        "human_right_gripper2"
+      ],
+      "gripper_open_ctrl": [
+        0.04,
+        0.04
+      ],
+      "gripper_closed_ctrl": [
+        0.0,
+        0.0
+      ],
+      "tcp_site": "human_right_tcp",
+      "base_body": "human_right_base",
+      "base_position": [
+        0.38,
+        -0.68,
+        0.74
+      ],
+      "base_quaternion": [
+        0.7071067811865476,
+        0,
+        0,
+        0.7071067811865475
+      ],
+      "home_joint_positions": [
+        -0.8924110024783531,
+        -0.13450866142165352,
+        0.8776267345750711,
+        -2.298538716289373,
+        0.12908440173520652,
+        2.2085820225969433,
+        2.25970536237887
+      ],
+      "home_tcp_position": [
+        0.3800191690015181,
+        -0.1801056416862194,
+        1.0200315497689256
+      ],
+      "home_target_error": 0.00011190623041519858,
+      "arm_qpos_indices": [
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50
+      ],
+      "arm_dof_indices": [
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45
+      ],
+      "arm_actuator_ids": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "gripper_actuator_ids": [
+        16,
+        17
+      ],
+      "tcp_site_id": 3
+    },
+    {
+      "name": "robot_left",
+      "prefix": "robot_left_",
+      "kind": "Flexiv Enlight-L with GRAV GN01",
+      "arm_joint_names": [
+        "robot_left_joint1",
+        "robot_left_joint2",
+        "robot_left_joint3",
+        "robot_left_joint4",
+        "robot_left_joint5",
+        "robot_left_joint6",
+        "robot_left_joint7"
+      ],
+      "arm_actuator_names": [
+        "robot_left_joint1",
+        "robot_left_joint2",
+        "robot_left_joint3",
+        "robot_left_joint4",
+        "robot_left_joint5",
+        "robot_left_joint6",
+        "robot_left_joint7"
+      ],
+      "gripper_joint_names": [
+        "robot_left_finger_width_joint"
+      ],
+      "gripper_actuator_names": [
+        "robot_left_gripper"
+      ],
+      "gripper_open_ctrl": [
+        0.09
+      ],
+      "gripper_closed_ctrl": [
+        0.0
+      ],
+      "tcp_site": "robot_left_tcp",
+      "base_body": "robot_left_base",
+      "base_position": [
+        -0.38,
+        0.68,
+        0.74
+      ],
+      "base_quaternion": [
+        0.7071067811865476,
+        0,
+        0,
+        -0.7071067811865475
+      ],
+      "mimic_joints": {
+        "robot_left_left_outer_knuckle_joint": [
+          9.404,
+          -0.155
+        ],
+        "robot_left_left_inner_knuckle_joint": [
+          9.404,
+          -0.155
+        ],
+        "robot_left_left_inner_finger_joint": [
+          -9.404,
+          0.155
+        ],
+        "robot_left_right_outer_knuckle_joint": [
+          9.404,
+          -0.155
+        ],
+        "robot_left_right_inner_knuckle_joint": [
+          9.404,
+          -0.155
+        ],
+        "robot_left_right_inner_finger_joint": [
+          -9.404,
+          0.155
+        ]
+      },
+      "home_joint_positions": [
+        0.32114951470652936,
+        -0.774279360888434,
+        -1.0853636653843037,
+        0.5948586974017946,
+        0.744835197232135,
+        -1.992010835842355,
+        1.3176631260794998
+      ],
+      "home_tcp_position": [
+        -0.3799967848272691,
+        0.24009758654442642,
+        0.9599317610934217
+      ],
+      "home_target_error": 0.00011912186768086329,
+      "arm_qpos_indices": [
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59
+      ],
+      "arm_dof_indices": [
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54
+      ],
+      "arm_actuator_ids": [
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24
+      ],
+      "gripper_actuator_ids": [
+        25
+      ],
+      "tcp_site_id": 4
+    },
+    {
+      "name": "robot_right",
+      "prefix": "robot_right_",
+      "kind": "Flexiv Enlight-L with GRAV GN01",
+      "arm_joint_names": [
+        "robot_right_joint1",
+        "robot_right_joint2",
+        "robot_right_joint3",
+        "robot_right_joint4",
+        "robot_right_joint5",
+        "robot_right_joint6",
+        "robot_right_joint7"
+      ],
+      "arm_actuator_names": [
+        "robot_right_joint1",
+        "robot_right_joint2",
+        "robot_right_joint3",
+        "robot_right_joint4",
+        "robot_right_joint5",
+        "robot_right_joint6",
+        "robot_right_joint7"
+      ],
+      "gripper_joint_names": [
+        "robot_right_finger_width_joint"
+      ],
+      "gripper_actuator_names": [
+        "robot_right_gripper"
+      ],
+      "gripper_open_ctrl": [
+        0.09
+      ],
+      "gripper_closed_ctrl": [
+        0.0
+      ],
+      "tcp_site": "robot_right_tcp",
+      "base_body": "robot_right_base",
+      "base_position": [
+        0.38,
+        0.68,
+        0.74
+      ],
+      "base_quaternion": [
+        0.7071067811865476,
+        0,
+        0,
+        -0.7071067811865475
+      ],
+      "mimic_joints": {
+        "robot_right_left_outer_knuckle_joint": [
+          9.404,
+          -0.155
+        ],
+        "robot_right_left_inner_knuckle_joint": [
+          9.404,
+          -0.155
+        ],
+        "robot_right_left_inner_finger_joint": [
+          -9.404,
+          0.155
+        ],
+        "robot_right_right_outer_knuckle_joint": [
+          9.404,
+          -0.155
+        ],
+        "robot_right_right_inner_knuckle_joint": [
+          9.404,
+          -0.155
+        ],
+        "robot_right_right_inner_finger_joint": [
+          -9.404,
+          0.155
+        ]
+      },
+      "home_joint_positions": [
+        0.3211495147065307,
+        -0.7742793608884334,
+        -1.085363665384304,
+        0.5948586974017963,
+        0.7448351972321344,
+        -1.992010835842354,
+        1.3176631260794995
+      ],
+      "home_tcp_position": [
+        0.38000321517273117,
+        0.24009758654442648,
+        0.9599317610934217
+      ],
+      "home_target_error": 0.00011912186768091625,
+      "arm_qpos_indices": [
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73
+      ],
+      "arm_dof_indices": [
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68
+      ],
+      "arm_actuator_ids": [
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32
+      ],
+      "gripper_actuator_ids": [
+        33
+      ],
+      "tcp_site_id": 5
+    }
+  ],
+  "home_keyframe": "home",
+  "objects": [
+    "timber_beam",
+    "wood_block_left",
+    "wood_block_right",
+    "steel_connector",
+    "assembly_peg"
+  ],
+  "table_height": 0.72,
+  "timestep": 0.002,
+  "model_file": "models/workcell.xml",
+  "nq": 81,
+  "nv": 76,
+  "nu": 34,
+  "notes": [
+    "Official robot kinematics, joint limits, meshes and link inertias; servo gains are prototype settings.",
+    "GN01 vendor mimic joints implemented as polynomial equality constraints; small armature stabilizes links.",
+    "Mesh collisions use MuJoCo convex hulls; intended adjacent-link exclusions preserved. No calibrated safety claim."
+  ]
+}

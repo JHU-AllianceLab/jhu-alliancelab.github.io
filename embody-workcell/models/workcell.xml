@@ -1,0 +1,675 @@
+<mujoco model="EMBODY four-arm collaborative workcell">
+  <compiler angle="radian" autolimits="true" balanceinertia="true" />
+  <option timestep=".002" integrator="implicitfast" cone="elliptic" iterations="50" />
+  <visual>
+    <global offwidth="1600" offheight="1000" />
+    <quality shadowsize="2048" offsamples="4" />
+    <headlight ambient=".32 .32 .32" diffuse=".65 .65 .65" specular=".15 .15 .15" />
+  </visual>
+  <statistic center="0 0 .85" extent="2.1" />
+  <default>
+    <geom friction=".7 .005 .0001" solref=".01 1" solimp=".95 .99 .001" />
+    <default class="fr3_fr3">
+      <joint damping="0.21" armature="0.195" frictionloss="1.137" />
+      <position inheritrange="1" />
+      <default class="fr3_visual">
+        <geom type="mesh" group="2" contype="0" conaffinity="0" />
+      </default>
+      <default class="fr3_collision">
+        <geom type="mesh" group="3" mass="0" density="0" />
+      </default>
+      <site size="0.001" rgba="0.5 0.5 0.5 0.3" group="4" />
+    </default>
+    <default class="hand_panda">
+      <material specular="0.5" shininess="0.25" />
+      <joint armature="0.1" damping="1" axis="0 0 1" range="-2.8973 2.8973" />
+      <general dyntype="none" biastype="affine" ctrlrange="-2.8973 2.8973" forcerange="-87 87" />
+      <default class="hand_finger">
+        <joint axis="0 1 0" type="slide" range="0 0.04" />
+      </default>
+      <default class="hand_visual">
+        <geom type="mesh" contype="0" conaffinity="0" group="2" />
+      </default>
+      <default class="hand_collision">
+        <geom type="mesh" group="3" />
+        <default class="hand_fingertip_pad_collision_1">
+          <geom type="box" size="0.0085 0.004 0.0085" pos="0 0.0055 0.0445" />
+        </default>
+        <default class="hand_fingertip_pad_collision_2">
+          <geom type="box" size="0.003 0.002 0.003" pos="0.0055 0.002 0.05" />
+        </default>
+        <default class="hand_fingertip_pad_collision_3">
+          <geom type="box" size="0.003 0.002 0.003" pos="-0.0055 0.002 0.05" />
+        </default>
+        <default class="hand_fingertip_pad_collision_4">
+          <geom type="box" size="0.003 0.002 0.0035" pos="0.0055 0.002 0.0395" />
+        </default>
+        <default class="hand_fingertip_pad_collision_5">
+          <geom type="box" size="0.003 0.002 0.0035" pos="-0.0055 0.002 0.0395" />
+        </default>
+      </default>
+    </default>
+  </default>
+  <asset>
+    <material name="fr3_black" rgba=".2 .2 .2 1" />
+    <material name="fr3_white" rgba="1 1 1 1" />
+    <material name="fr3_red" rgba="1 0.072272 0.039546 1" />
+    <material name="fr3_gray" rgba="0.863156 0.863156 0.863157 1" />
+    <material name="fr3_button_green" rgba="0.102241 0.571125 0.102242 1" />
+    <material name="fr3_button_red" rgba="0.520996 0.008023 0.013702 1" />
+    <material name="fr3_button_blue" rgba="0.024157 0.445201 0.737911 1" />
+    <mesh file="../assets/franka_fr3/meshes/link0_0.obj" name="fr3_link0_0" />
+    <mesh file="../assets/franka_fr3/meshes/link0_1.obj" name="fr3_link0_1" />
+    <mesh file="../assets/franka_fr3/meshes/link0_2.obj" name="fr3_link0_2" />
+    <mesh file="../assets/franka_fr3/meshes/link0_3.obj" name="fr3_link0_3" />
+    <mesh file="../assets/franka_fr3/meshes/link0_4.obj" name="fr3_link0_4" />
+    <mesh file="../assets/franka_fr3/meshes/link0_5.obj" name="fr3_link0_5" />
+    <mesh file="../assets/franka_fr3/meshes/link0_6.obj" name="fr3_link0_6" />
+    <mesh file="../assets/franka_fr3/meshes/link1.obj" name="fr3_link1" />
+    <mesh file="../assets/franka_fr3/meshes/link2.obj" name="fr3_link2" />
+    <mesh file="../assets/franka_fr3/meshes/link3_0.obj" name="fr3_link3_0" />
+    <mesh file="../assets/franka_fr3/meshes/link3_1.obj" name="fr3_link3_1" />
+    <mesh file="../assets/franka_fr3/meshes/link4_0.obj" name="fr3_link4_0" />
+    <mesh file="../assets/franka_fr3/meshes/link4_1.obj" name="fr3_link4_1" />
+    <mesh file="../assets/franka_fr3/meshes/link5_0.obj" name="fr3_link5_0" />
+    <mesh file="../assets/franka_fr3/meshes/link5_1.obj" name="fr3_link5_1" />
+    <mesh file="../assets/franka_fr3/meshes/link5_2.obj" name="fr3_link5_2" />
+    <mesh file="../assets/franka_fr3/meshes/link6_0.obj" name="fr3_link6_0" />
+    <mesh file="../assets/franka_fr3/meshes/link6_1.obj" name="fr3_link6_1" />
+    <mesh file="../assets/franka_fr3/meshes/link6_2.obj" name="fr3_link6_2" />
+    <mesh file="../assets/franka_fr3/meshes/link6_3.obj" name="fr3_link6_3" />
+    <mesh file="../assets/franka_fr3/meshes/link6_4.obj" name="fr3_link6_4" />
+    <mesh file="../assets/franka_fr3/meshes/link6_5.obj" name="fr3_link6_5" />
+    <mesh file="../assets/franka_fr3/meshes/link6_6.obj" name="fr3_link6_6" />
+    <mesh file="../assets/franka_fr3/meshes/link6_7.obj" name="fr3_link6_7" />
+    <mesh file="../assets/franka_fr3/meshes/link7_0.obj" name="fr3_link7_0" />
+    <mesh file="../assets/franka_fr3/meshes/link7_1.obj" name="fr3_link7_1" />
+    <mesh file="../assets/franka_fr3/meshes/link7_2.obj" name="fr3_link7_2" />
+    <mesh file="../assets/franka_fr3/meshes/link7_3.obj" name="fr3_link7_3" />
+    <mesh name="fr3_link0_coll" file="../assets/franka_fr3/meshes/link0.stl" />
+    <mesh name="fr3_link1_coll" file="../assets/franka_fr3/meshes/link1.stl" />
+    <mesh name="fr3_link2_coll" file="../assets/franka_fr3/meshes/link2.stl" />
+    <mesh name="fr3_link3_coll" file="../assets/franka_fr3/meshes/link3.stl" />
+    <mesh name="fr3_link4_coll" file="../assets/franka_fr3/meshes/link4.stl" />
+    <mesh name="fr3_link5_coll" file="../assets/franka_fr3/meshes/link5.stl" />
+    <mesh name="fr3_link6_coll" file="../assets/franka_fr3/meshes/link6.stl" />
+    <mesh name="fr3_link7_coll" file="../assets/franka_fr3/meshes/link7.stl" />
+    <material class="hand_panda" name="hand_white" rgba="1 1 1 1" />
+    <material class="hand_panda" name="hand_off_white" rgba="0.901961 0.921569 0.929412 1" />
+    <material class="hand_panda" name="hand_black" rgba="0.25 0.25 0.25 1" />
+    <material class="hand_panda" name="hand_green" rgba="0 1 0 1" />
+    <material class="hand_panda" name="hand_light_blue" rgba="0.039216 0.541176 0.780392 1" />
+    <mesh name="hand_hand_c" file="../assets/franka_hand/meshes/hand.stl" />
+    <mesh file="../assets/franka_hand/meshes/hand_0.obj" name="hand_hand_0" />
+    <mesh file="../assets/franka_hand/meshes/hand_1.obj" name="hand_hand_1" />
+    <mesh file="../assets/franka_hand/meshes/hand_2.obj" name="hand_hand_2" />
+    <mesh file="../assets/franka_hand/meshes/hand_3.obj" name="hand_hand_3" />
+    <mesh file="../assets/franka_hand/meshes/hand_4.obj" name="hand_hand_4" />
+    <mesh file="../assets/franka_hand/meshes/finger_0.obj" name="hand_finger_0" />
+    <mesh file="../assets/franka_hand/meshes/finger_1.obj" name="hand_finger_1" />
+    <mesh name="enlight_v0_0" file="../assets/flexiv/derived/enlight_link0_part0.stl" />
+    <mesh name="enlight_c0" file="../assets/flexiv/meshes/Enlight-L/collision/link0.stl" />
+    <mesh name="enlight_v1_0" file="../assets/flexiv/derived/enlight_link1_part0.stl" />
+    <mesh name="enlight_v1_1" file="../assets/flexiv/derived/enlight_link1_part1.stl" />
+    <mesh name="enlight_c1" file="../assets/flexiv/meshes/Enlight-L/collision/link1.stl" />
+    <mesh name="enlight_v2_0" file="../assets/flexiv/derived/enlight_link2_part0.stl" />
+    <mesh name="enlight_v2_1" file="../assets/flexiv/derived/enlight_link2_part1.stl" />
+    <mesh name="enlight_c2" file="../assets/flexiv/meshes/Enlight-L/collision/link2.stl" />
+    <mesh name="enlight_v3_0" file="../assets/flexiv/derived/enlight_link3_part0.stl" />
+    <mesh name="enlight_v3_1" file="../assets/flexiv/derived/enlight_link3_part1.stl" />
+    <mesh name="enlight_c3" file="../assets/flexiv/meshes/Enlight-L/collision/link3.stl" />
+    <mesh name="enlight_v4_0" file="../assets/flexiv/derived/enlight_link4_part0.stl" />
+    <mesh name="enlight_v4_1" file="../assets/flexiv/derived/enlight_link4_part1.stl" />
+    <mesh name="enlight_c4" file="../assets/flexiv/meshes/Enlight-L/collision/link4.stl" />
+    <mesh name="enlight_v5_0" file="../assets/flexiv/derived/enlight_link5_part0.stl" />
+    <mesh name="enlight_v5_1" file="../assets/flexiv/derived/enlight_link5_part1.stl" />
+    <mesh name="enlight_c5" file="../assets/flexiv/meshes/Enlight-L/collision/link5.stl" />
+    <mesh name="enlight_v6_0" file="../assets/flexiv/derived/enlight_link6_part0.stl" />
+    <mesh name="enlight_v6_1" file="../assets/flexiv/derived/enlight_link6_part1.stl" />
+    <mesh name="enlight_c6" file="../assets/flexiv/meshes/Enlight-L/collision/link6.stl" />
+    <mesh name="enlight_v7_0" file="../assets/flexiv/derived/enlight_link7_part0.stl" />
+    <mesh name="enlight_v7_1" file="../assets/flexiv/derived/enlight_link7_part1.stl" />
+    <mesh name="enlight_c7" file="../assets/flexiv/meshes/Enlight-L/collision/link7.stl" />
+    <mesh name="grav_v_base" scale=".001 .001 .001" file="../assets/flexiv/meshes/Grav/visual/base.stl" />
+    <mesh name="grav_v_outer_bar" scale=".001 .001 .001" file="../assets/flexiv/meshes/Grav/visual/outer_bar.stl" />
+    <mesh name="grav_v_inner_bar" scale=".001 .001 .001" file="../assets/flexiv/meshes/Grav/visual/inner_bar.stl" />
+    <mesh name="grav_v_finger_mount" scale=".001 .001 .001" file="../assets/flexiv/meshes/Grav/visual/finger_mount.stl" />
+    <mesh name="grav_v_finger_tip" scale=".001 .001 .001" file="../assets/flexiv/meshes/Grav/visual/finger_tip.obj" />
+    <mesh name="grav_c_base" scale=".001 .001 .001" file="../assets/flexiv/meshes/Grav/collision/base.stl" />
+    <mesh name="grav_c_finger_tip" scale=".001 .001 .001" file="../assets/flexiv/meshes/Grav/collision/finger_tip.stl" />
+    <texture name="floor_tex" type="2d" builtin="checker" width="512" height="512" rgb1=".23 .26 .29" rgb2=".25 .28 .31" />
+    <material name="floor_mat" texture="floor_tex" texrepeat="4 4" reflectance=".06" />
+    <texture type="skybox" builtin="gradient" rgb1=".42 .49 .57" rgb2=".73 .77 .8" width="512" height="3072" />
+    <material name="wood" rgba=".66 .43 .23 1" specular=".2" shininess=".15" />
+    <material name="steel" rgba=".38 .43 .47 1" specular=".75" shininess=".6" />
+  </asset>
+  <worldbody>
+    <geom name="floor" type="plane" size="5 5 .1" material="floor_mat" />
+    <geom name="table_top" type="box" pos="0 0 .69" size=".95 .85 .03" rgba=".66 .69 .69 1" friction=".8 .005 .0001" />
+    <geom name="table_edge" type="box" pos="0 0 .645" size=".96 .86 .015" rgba=".15 .18 .21 1" />
+    <geom type="box" pos="-0.82 -0.72 0.315" size=".035 .035 .315" rgba=".22 .25 .28 1" />
+    <geom type="cylinder" pos="-0.82 -0.72 0.018" size=".055 .018" rgba=".09 .11 .13 1" />
+    <geom type="box" pos="-0.82 0.72 0.315" size=".035 .035 .315" rgba=".22 .25 .28 1" />
+    <geom type="cylinder" pos="-0.82 0.72 0.018" size=".055 .018" rgba=".09 .11 .13 1" />
+    <geom type="box" pos="0.82 -0.72 0.315" size=".035 .035 .315" rgba=".22 .25 .28 1" />
+    <geom type="cylinder" pos="0.82 -0.72 0.018" size=".055 .018" rgba=".09 .11 .13 1" />
+    <geom type="box" pos="0.82 0.72 0.315" size=".035 .035 .315" rgba=".22 .25 .28 1" />
+    <geom type="cylinder" pos="0.82 0.72 0.018" size=".055 .018" rgba=".09 .11 .13 1" />
+    <geom type="box" pos="-0.38 -0.68 0.73" size=".13 .13 .01" rgba=".11 .43 .62 1" />
+    <geom type="box" pos="-0.38 0.68 0.73" size=".13 .13 .01" rgba=".12 .48 .36 1" />
+    <geom type="box" pos="0.38 -0.68 0.73" size=".13 .13 .01" rgba=".11 .43 .62 1" />
+    <geom type="box" pos="0.38 0.68 0.73" size=".13 .13 .01" rgba=".12 .48 .36 1" />
+    <geom name="fixture_base" type="box" pos="0 .12 .738" size=".16 .11 .018" rgba=".17 .29 .34 1" />
+    <geom name="fixture_rail_-0.105" type="box" pos="-0.105 0.12 0.782" size=".018 .1 .026" rgba=".34 .42 .46 1" />
+    <geom name="fixture_rail_0.105" type="box" pos="0.105 0.12 0.782" size=".018 .1 .026" rgba=".34 .42 .46 1" />
+    <geom type="cylinder" pos="-0.115 0.045 0.762" size=".009 .004" rgba=".09 .11 .13 1" />
+    <geom type="cylinder" pos="-0.115 0.195 0.762" size=".009 .004" rgba=".09 .11 .13 1" />
+    <geom type="cylinder" pos="0.115 0.045 0.762" size=".009 .004" rgba=".09 .11 .13 1" />
+    <geom type="cylinder" pos="0.115 0.195 0.762" size=".009 .004" rgba=".09 .11 .13 1" />
+    <body name="timber_beam" pos="-0.08 -0.19 0.746">
+      <freejoint name="timber_beam_free" />
+      <geom name="timber_beam_geom" type="box" size="0.23 0.02 0.025" mass="0.16" friction=".85 .005 .0001" material="wood" />
+    </body>
+    <body name="wood_block_left" pos="-0.62 -0.08 0.741">
+      <freejoint name="wood_block_left_free" />
+      <geom name="wood_block_left_geom" type="box" size="0.045 0.025 0.02" mass="0.1" friction=".85 .005 .0001" material="wood" />
+    </body>
+    <body name="wood_block_right" pos="0.63 0.03 0.741">
+      <freejoint name="wood_block_right_free" />
+      <geom name="wood_block_right_geom" type="box" size="0.045 0.025 0.02" mass="0.1" friction=".85 .005 .0001" material="wood" />
+    </body>
+    <body name="steel_connector" pos="0.29 0.04 0.733">
+      <freejoint name="steel_connector_free" />
+      <geom name="steel_connector_geom" type="box" size="0.06 0.025 0.012" mass="0.15" friction=".85 .005 .0001" material="steel" />
+    </body>
+    <body name="assembly_peg" pos="0.31 -0.15 0.745">
+      <freejoint name="assembly_peg_free" />
+      <geom name="assembly_peg_geom" type="cylinder" size="0.012 0.025" mass="0.04" friction=".85 .005 .0001" rgba=".88 .53 .12 1" />
+    </body>
+    <geom name="back_wall" type="box" pos="0 2.5 1.35" size="3 .06 1.35" rgba=".84 .86 .86 1" contype="0" conaffinity="0" />
+    <geom name="cabinet" type="box" pos="1.8 1.65 .48" size=".36 .30 .48" rgba=".35 .40 .44 1" />
+    <geom type="box" pos="1.8 1.34 0.24" size=".31 .01 .1" rgba=".64 .68 .69 1" />
+    <geom type="box" pos="1.8 1.34 0.48" size=".31 .01 .1" rgba=".64 .68 .69 1" />
+    <geom type="box" pos="1.8 1.34 0.72" size=".31 .01 .1" rgba=".64 .68 .69 1" />
+    <light pos="1 -2 4" dir="-.3 .3 -1" diffuse=".8 .8 .8" castshadow="true" />
+    <light pos="-2 1 3" dir=".4 -.2 -1" diffuse=".55 .58 .62" castshadow="false" />
+    <camera name="overview" pos="2.5 -3.0 2.5" xyaxes=".768 .64 0 -.308 .369 .877" />
+    <body name="human_left_base" childclass="fr3_fr3" pos="-0.38 -0.68 0.74" quat="0.7071067812 0 0 0.7071067812">
+      <body name="human_left_fr3_link0">
+        <geom mesh="fr3_link0_0" material="fr3_black" class="fr3_visual" />
+        <geom mesh="fr3_link0_1" material="fr3_white" class="fr3_visual" />
+        <geom mesh="fr3_link0_2" material="fr3_white" class="fr3_visual" />
+        <geom mesh="fr3_link0_3" material="fr3_white" class="fr3_visual" />
+        <geom mesh="fr3_link0_4" material="fr3_white" class="fr3_visual" />
+        <geom mesh="fr3_link0_5" material="fr3_red" class="fr3_visual" />
+        <geom mesh="fr3_link0_6" material="fr3_black" class="fr3_visual" />
+        <geom name="human_left_fr3_link0_collision" mesh="fr3_link0_coll" class="fr3_collision" />
+        <body name="human_left_fr3_link1" pos="0 0 0.333">
+          <inertial pos="4.128e-07 -0.0181251 -0.0386036" quat="0.998098 -0.0605364 0.00380499 0.0110109" mass="2.92747" diaginertia="0.0239286 0.0227246 0.00610634" />
+          <joint name="human_left_fr3_joint1" axis="0 0 1" range="-2.9007 2.9007" />
+          <geom name="human_left_fr3_link1_collision" class="fr3_collision" mesh="fr3_link1_coll" />
+          <geom material="fr3_white" mesh="fr3_link1" class="fr3_visual" />
+          <body name="human_left_fr3_link2" quat="1 -1 0 0">
+            <inertial pos="0.00318289 -0.0743222 0.00881461" quat="0.502599 0.584437 -0.465998 0.434366" mass="2.93554" diaginertia="0.0629567 0.0411924 0.0246371" />
+            <joint name="human_left_fr3_joint2" axis="0 0 1" range="-1.8361 1.8361" />
+            <geom material="fr3_white" mesh="fr3_link2" class="fr3_visual" />
+            <geom name="human_left_fr3_link2_collision" class="fr3_collision" mesh="fr3_link2_coll" />
+            <body name="human_left_fr3_link3" pos="0 -0.316 0" quat="1 1 0 0">
+              <inertial pos="0.0407016 -0.00482006 -0.0289731" quat="0.921025 -0.244161 0.155272 0.260745" mass="2.2449" diaginertia="0.0267409 0.0189869 0.0171587" />
+              <joint name="human_left_fr3_joint3" axis="0 0 1" range="-2.9007 2.9007" />
+              <geom mesh="fr3_link3_0" material="fr3_white" class="fr3_visual" />
+              <geom mesh="fr3_link3_1" material="fr3_black" class="fr3_visual" />
+              <geom name="human_left_fr3_link3_collision" class="fr3_collision" mesh="fr3_link3_coll" />
+              <body name="human_left_fr3_link4" pos="0.0825 0 0" quat="1 1 0 0">
+                <inertial pos="-0.0459101 0.0630493 -0.00851879" quat="0.438018 0.803311 0.00937812 0.403414" mass="2.6156" diaginertia="0.05139 0.0372717 0.0160047" />
+                <joint name="human_left_fr3_joint4" axis="0 0 1" range="-3.0770 -0.1169" />
+                <geom mesh="fr3_link4_0" material="fr3_white" class="fr3_visual" />
+                <geom mesh="fr3_link4_1" material="fr3_black" class="fr3_visual" />
+                <geom name="human_left_fr3_link4_collision" class="fr3_collision" mesh="fr3_link4_coll" />
+                <body name="human_left_fr3_link5" pos="-0.0825 0.384 0" quat="1 -1 0 0">
+                  <inertial pos="-0.00160396 0.0292536 -0.0972966" quat="0.919031 0.125604 0.0751531 -0.366003" mass="2.32712" diaginertia="0.0579335 0.0449144 0.0130634" />
+                  <joint name="human_left_fr3_joint5" axis="0 0 1" range="-2.8763 2.8763" armature="0.074" frictionloss="0.763" />
+                  <geom mesh="fr3_link5_0" material="fr3_white" class="fr3_visual" />
+                  <geom mesh="fr3_link5_1" material="fr3_white" class="fr3_visual" />
+                  <geom mesh="fr3_link5_2" material="fr3_black" class="fr3_visual" />
+                  <geom name="human_left_fr3_link5_collision" class="fr3_collision" mesh="fr3_link5_coll" />
+                  <body name="human_left_fr3_link6" quat="1 1 0 0">
+                    <inertial pos="0.0597131 -0.0410295 -0.0101693" quat="0.621301 0.552665 0.510011 0.220081" mass="1.81704" diaginertia="0.0175039 0.0161123 0.00193529" />
+                    <joint name="human_left_fr3_joint6" axis="0 0 1" range="0.4398 4.6216" armature="0.074" frictionloss="0.44" />
+                    <geom mesh="fr3_link6_0" material="fr3_button_green" class="fr3_visual" />
+                    <geom mesh="fr3_link6_1" material="fr3_white" class="fr3_visual" />
+                    <geom mesh="fr3_link6_2" material="fr3_white" class="fr3_visual" />
+                    <geom mesh="fr3_link6_3" material="fr3_gray" class="fr3_visual" />
+                    <geom mesh="fr3_link6_4" material="fr3_button_red" class="fr3_visual" />
+                    <geom mesh="fr3_link6_5" material="fr3_white" class="fr3_visual" />
+                    <geom mesh="fr3_link6_6" material="fr3_black" class="fr3_visual" />
+                    <geom mesh="fr3_link6_7" material="fr3_button_blue" class="fr3_visual" />
+                    <geom name="human_left_fr3_link6_collision" class="fr3_collision" mesh="fr3_link6_coll" />
+                    <body name="human_left_fr3_link7" pos="0.088 0 0" quat="1 1 0 0">
+                      <inertial pos="0.00452258 0.00862619 -0.0161633" quat="0.727579 0.0978688 -0.24906 0.63168" mass="0.627143" diaginertia="0.000223836 0.000223642 5.64132e-07" />
+                      <joint name="human_left_fr3_joint7" axis="0 0 1" range="-3.0508 3.0508" armature="0.074" frictionloss="0.248" />
+                      <geom mesh="fr3_link7_0" material="fr3_black" class="fr3_visual" />
+                      <geom mesh="fr3_link7_1" material="fr3_white" class="fr3_visual" />
+                      <geom mesh="fr3_link7_2" material="fr3_white" class="fr3_visual" />
+                      <geom mesh="fr3_link7_3" material="fr3_black" class="fr3_visual" />
+                      <geom name="human_left_fr3_link7_collision" class="fr3_collision" mesh="fr3_link7_coll" />
+                      <site name="human_left_attachment_site" pos="0 0 0.107" />
+                      <body name="human_left_hand" pos="0 0 0.107" quat="0.9238795 0 0 -0.3826834" childclass="hand_panda">
+                        <inertial mass="0.73" pos="-0.01 0 0.03" diaginertia="0.001 0.0025 0.0017" />
+                        <geom mesh="hand_hand_0" material="hand_off_white" class="hand_visual" />
+                        <geom mesh="hand_hand_1" material="hand_black" class="hand_visual" />
+                        <geom mesh="hand_hand_2" material="hand_black" class="hand_visual" />
+                        <geom mesh="hand_hand_3" material="hand_white" class="hand_visual" />
+                        <geom mesh="hand_hand_4" material="hand_off_white" class="hand_visual" />
+                        <geom mesh="hand_hand_c" class="hand_collision" />
+                        <body name="human_left_left_finger" pos="0 0 0.0584">
+                          <inertial mass="0.015" pos="0 0 0" diaginertia="2.375e-6 2.375e-6 7.5e-7" />
+                          <joint name="human_left_finger_joint1" class="hand_finger" />
+                          <geom mesh="hand_finger_0" material="hand_off_white" class="hand_visual" />
+                          <geom mesh="hand_finger_1" material="hand_black" class="hand_visual" />
+                          <geom mesh="hand_finger_0" class="hand_collision" />
+                          <geom class="hand_fingertip_pad_collision_1" />
+                          <geom class="hand_fingertip_pad_collision_2" />
+                          <geom class="hand_fingertip_pad_collision_3" />
+                          <geom class="hand_fingertip_pad_collision_4" />
+                          <geom class="hand_fingertip_pad_collision_5" />
+                        </body>
+                        <body name="human_left_right_finger" pos="0 0 0.0584" quat="0 0 0 1">
+                          <inertial mass="0.015" pos="0 0 0" diaginertia="2.375e-6 2.375e-6 7.5e-7" />
+                          <joint name="human_left_finger_joint2" class="hand_finger" />
+                          <geom mesh="hand_finger_0" material="hand_off_white" class="hand_visual" />
+                          <geom mesh="hand_finger_1" material="hand_black" class="hand_visual" />
+                          <geom mesh="hand_finger_0" class="hand_collision" />
+                          <geom class="hand_fingertip_pad_collision_1" />
+                          <geom class="hand_fingertip_pad_collision_2" />
+                          <geom class="hand_fingertip_pad_collision_3" />
+                          <geom class="hand_fingertip_pad_collision_4" />
+                          <geom class="hand_fingertip_pad_collision_5" />
+                        </body>
+                        <site name="human_left_tcp" pos="0 0 0.1034" size="0.008" rgba="0.1 0.6 0.9 0" group="4" />
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+    <body name="human_right_base" childclass="fr3_fr3" pos="0.38 -0.68 0.74" quat="0.7071067812 0 0 0.7071067812">
+      <body name="human_right_fr3_link0">
+        <geom mesh="fr3_link0_0" material="fr3_black" class="fr3_visual" />
+        <geom mesh="fr3_link0_1" material="fr3_white" class="fr3_visual" />
+        <geom mesh="fr3_link0_2" material="fr3_white" class="fr3_visual" />
+        <geom mesh="fr3_link0_3" material="fr3_white" class="fr3_visual" />
+        <geom mesh="fr3_link0_4" material="fr3_white" class="fr3_visual" />
+        <geom mesh="fr3_link0_5" material="fr3_red" class="fr3_visual" />
+        <geom mesh="fr3_link0_6" material="fr3_black" class="fr3_visual" />
+        <geom name="human_right_fr3_link0_collision" mesh="fr3_link0_coll" class="fr3_collision" />
+        <body name="human_right_fr3_link1" pos="0 0 0.333">
+          <inertial pos="4.128e-07 -0.0181251 -0.0386036" quat="0.998098 -0.0605364 0.00380499 0.0110109" mass="2.92747" diaginertia="0.0239286 0.0227246 0.00610634" />
+          <joint name="human_right_fr3_joint1" axis="0 0 1" range="-2.9007 2.9007" />
+          <geom name="human_right_fr3_link1_collision" class="fr3_collision" mesh="fr3_link1_coll" />
+          <geom material="fr3_white" mesh="fr3_link1" class="fr3_visual" />
+          <body name="human_right_fr3_link2" quat="1 -1 0 0">
+            <inertial pos="0.00318289 -0.0743222 0.00881461" quat="0.502599 0.584437 -0.465998 0.434366" mass="2.93554" diaginertia="0.0629567 0.0411924 0.0246371" />
+            <joint name="human_right_fr3_joint2" axis="0 0 1" range="-1.8361 1.8361" />
+            <geom material="fr3_white" mesh="fr3_link2" class="fr3_visual" />
+            <geom name="human_right_fr3_link2_collision" class="fr3_collision" mesh="fr3_link2_coll" />
+            <body name="human_right_fr3_link3" pos="0 -0.316 0" quat="1 1 0 0">
+              <inertial pos="0.0407016 -0.00482006 -0.0289731" quat="0.921025 -0.244161 0.155272 0.260745" mass="2.2449" diaginertia="0.0267409 0.0189869 0.0171587" />
+              <joint name="human_right_fr3_joint3" axis="0 0 1" range="-2.9007 2.9007" />
+              <geom mesh="fr3_link3_0" material="fr3_white" class="fr3_visual" />
+              <geom mesh="fr3_link3_1" material="fr3_black" class="fr3_visual" />
+              <geom name="human_right_fr3_link3_collision" class="fr3_collision" mesh="fr3_link3_coll" />
+              <body name="human_right_fr3_link4" pos="0.0825 0 0" quat="1 1 0 0">
+                <inertial pos="-0.0459101 0.0630493 -0.00851879" quat="0.438018 0.803311 0.00937812 0.403414" mass="2.6156" diaginertia="0.05139 0.0372717 0.0160047" />
+                <joint name="human_right_fr3_joint4" axis="0 0 1" range="-3.0770 -0.1169" />
+                <geom mesh="fr3_link4_0" material="fr3_white" class="fr3_visual" />
+                <geom mesh="fr3_link4_1" material="fr3_black" class="fr3_visual" />
+                <geom name="human_right_fr3_link4_collision" class="fr3_collision" mesh="fr3_link4_coll" />
+                <body name="human_right_fr3_link5" pos="-0.0825 0.384 0" quat="1 -1 0 0">
+                  <inertial pos="-0.00160396 0.0292536 -0.0972966" quat="0.919031 0.125604 0.0751531 -0.366003" mass="2.32712" diaginertia="0.0579335 0.0449144 0.0130634" />
+                  <joint name="human_right_fr3_joint5" axis="0 0 1" range="-2.8763 2.8763" armature="0.074" frictionloss="0.763" />
+                  <geom mesh="fr3_link5_0" material="fr3_white" class="fr3_visual" />
+                  <geom mesh="fr3_link5_1" material="fr3_white" class="fr3_visual" />
+                  <geom mesh="fr3_link5_2" material="fr3_black" class="fr3_visual" />
+                  <geom name="human_right_fr3_link5_collision" class="fr3_collision" mesh="fr3_link5_coll" />
+                  <body name="human_right_fr3_link6" quat="1 1 0 0">
+                    <inertial pos="0.0597131 -0.0410295 -0.0101693" quat="0.621301 0.552665 0.510011 0.220081" mass="1.81704" diaginertia="0.0175039 0.0161123 0.00193529" />
+                    <joint name="human_right_fr3_joint6" axis="0 0 1" range="0.4398 4.6216" armature="0.074" frictionloss="0.44" />
+                    <geom mesh="fr3_link6_0" material="fr3_button_green" class="fr3_visual" />
+                    <geom mesh="fr3_link6_1" material="fr3_white" class="fr3_visual" />
+                    <geom mesh="fr3_link6_2" material="fr3_white" class="fr3_visual" />
+                    <geom mesh="fr3_link6_3" material="fr3_gray" class="fr3_visual" />
+                    <geom mesh="fr3_link6_4" material="fr3_button_red" class="fr3_visual" />
+                    <geom mesh="fr3_link6_5" material="fr3_white" class="fr3_visual" />
+                    <geom mesh="fr3_link6_6" material="fr3_black" class="fr3_visual" />
+                    <geom mesh="fr3_link6_7" material="fr3_button_blue" class="fr3_visual" />
+                    <geom name="human_right_fr3_link6_collision" class="fr3_collision" mesh="fr3_link6_coll" />
+                    <body name="human_right_fr3_link7" pos="0.088 0 0" quat="1 1 0 0">
+                      <inertial pos="0.00452258 0.00862619 -0.0161633" quat="0.727579 0.0978688 -0.24906 0.63168" mass="0.627143" diaginertia="0.000223836 0.000223642 5.64132e-07" />
+                      <joint name="human_right_fr3_joint7" axis="0 0 1" range="-3.0508 3.0508" armature="0.074" frictionloss="0.248" />
+                      <geom mesh="fr3_link7_0" material="fr3_black" class="fr3_visual" />
+                      <geom mesh="fr3_link7_1" material="fr3_white" class="fr3_visual" />
+                      <geom mesh="fr3_link7_2" material="fr3_white" class="fr3_visual" />
+                      <geom mesh="fr3_link7_3" material="fr3_black" class="fr3_visual" />
+                      <geom name="human_right_fr3_link7_collision" class="fr3_collision" mesh="fr3_link7_coll" />
+                      <site name="human_right_attachment_site" pos="0 0 0.107" />
+                      <body name="human_right_hand" pos="0 0 0.107" quat="0.9238795 0 0 -0.3826834" childclass="hand_panda">
+                        <inertial mass="0.73" pos="-0.01 0 0.03" diaginertia="0.001 0.0025 0.0017" />
+                        <geom mesh="hand_hand_0" material="hand_off_white" class="hand_visual" />
+                        <geom mesh="hand_hand_1" material="hand_black" class="hand_visual" />
+                        <geom mesh="hand_hand_2" material="hand_black" class="hand_visual" />
+                        <geom mesh="hand_hand_3" material="hand_white" class="hand_visual" />
+                        <geom mesh="hand_hand_4" material="hand_off_white" class="hand_visual" />
+                        <geom mesh="hand_hand_c" class="hand_collision" />
+                        <body name="human_right_left_finger" pos="0 0 0.0584">
+                          <inertial mass="0.015" pos="0 0 0" diaginertia="2.375e-6 2.375e-6 7.5e-7" />
+                          <joint name="human_right_finger_joint1" class="hand_finger" />
+                          <geom mesh="hand_finger_0" material="hand_off_white" class="hand_visual" />
+                          <geom mesh="hand_finger_1" material="hand_black" class="hand_visual" />
+                          <geom mesh="hand_finger_0" class="hand_collision" />
+                          <geom class="hand_fingertip_pad_collision_1" />
+                          <geom class="hand_fingertip_pad_collision_2" />
+                          <geom class="hand_fingertip_pad_collision_3" />
+                          <geom class="hand_fingertip_pad_collision_4" />
+                          <geom class="hand_fingertip_pad_collision_5" />
+                        </body>
+                        <body name="human_right_right_finger" pos="0 0 0.0584" quat="0 0 0 1">
+                          <inertial mass="0.015" pos="0 0 0" diaginertia="2.375e-6 2.375e-6 7.5e-7" />
+                          <joint name="human_right_finger_joint2" class="hand_finger" />
+                          <geom mesh="hand_finger_0" material="hand_off_white" class="hand_visual" />
+                          <geom mesh="hand_finger_1" material="hand_black" class="hand_visual" />
+                          <geom mesh="hand_finger_0" class="hand_collision" />
+                          <geom class="hand_fingertip_pad_collision_1" />
+                          <geom class="hand_fingertip_pad_collision_2" />
+                          <geom class="hand_fingertip_pad_collision_3" />
+                          <geom class="hand_fingertip_pad_collision_4" />
+                          <geom class="hand_fingertip_pad_collision_5" />
+                        </body>
+                        <site name="human_right_tcp" pos="0 0 0.1034" size="0.008" rgba="0.1 0.6 0.9 0" group="4" />
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+    <body name="robot_left_base" pos="-0.38 0.68 0.74" quat="0.7071067812 0 0 -0.7071067812">
+      <inertial pos="-0.0001 0.0019 0.0721" mass="2.456" fullinertia="0.0072 0.0068 0.0048 0 0 -0.0002" />
+      <geom type="mesh" mesh="enlight_v0_0" rgba="0.968627451 0.968627451 0.968627451 1" group="2" contype="0" conaffinity="0" mass="0" />
+      <geom name="robot_left_link0_collision" type="mesh" mesh="enlight_c0" group="3" rgba=".3 .5 .5 1" mass="0" />
+      <body name="robot_left_link1" pos="0 0 0.146" quat="1 0 0 0">
+        <joint name="robot_left_joint1" type="hinge" axis="0 0 1" range="-6.3705 6.3705" damping="1.0" armature=".05" />
+        <inertial pos="0.0001 0.0105 0.0766" mass="2.484" fullinertia="0.0096 0.0094 0.0031 0 0 0.0007" />
+        <geom type="mesh" mesh="enlight_v1_0" rgba="0.4862745098 0.4862745098 0.5294117647 1" group="2" contype="0" conaffinity="0" mass="0" />
+        <geom type="mesh" mesh="enlight_v1_1" rgba="0.968627451 0.968627451 0.968627451 1" group="2" contype="0" conaffinity="0" mass="0" />
+        <geom name="robot_left_link1_collision" type="mesh" mesh="enlight_c1" group="3" rgba=".3 .5 .5 1" mass="0" />
+        <body name="robot_left_link2" pos="0 -0.037 0.114" quat="0.7071067812 0.7071067812 0 0">
+          <joint name="robot_left_joint2" type="hinge" axis="0 0 1" range="-2.1817 2.1817" damping="1.0" armature=".05" />
+          <inertial pos="0.0001 0.0861 -0.0262" mass="2.698" fullinertia="0.0133 0.0038 0.0129 0 0 -0.0022" />
+          <geom type="mesh" mesh="enlight_v2_0" rgba="0.4862745098 0.4862745098 0.5294117647 1" group="2" contype="0" conaffinity="0" mass="0" />
+          <geom type="mesh" mesh="enlight_v2_1" rgba="0.968627451 0.968627451 0.968627451 1" group="2" contype="0" conaffinity="0" mass="0" />
+          <geom name="robot_left_link2_collision" type="mesh" mesh="enlight_c2" group="3" rgba=".3 .5 .5 1" mass="0" />
+          <body name="robot_left_link3" pos="0 0.181 -0.037" quat="0.7071067812 -0.7071067812 0 0">
+            <joint name="robot_left_joint3" type="hinge" axis="0 0 1" range="-6.3705 6.3705" damping="1.0" armature=".05" />
+            <inertial pos="0.0001 -0.0105 0.073" mass="2.475" fullinertia="0.009 0.0088 0.0031 0 0 -0.0007" />
+            <geom type="mesh" mesh="enlight_v3_0" rgba="0.968627451 0.968627451 0.968627451 1" group="2" contype="0" conaffinity="0" mass="0" />
+            <geom type="mesh" mesh="enlight_v3_1" rgba="0.4862745098 0.4862745098 0.5294117647 1" group="2" contype="0" conaffinity="0" mass="0" />
+            <geom name="robot_left_link3_collision" type="mesh" mesh="enlight_c3" group="3" rgba=".3 .5 .5 1" mass="0" />
+            <body name="robot_left_link4" pos="0 0.037 0.109" quat="0.7071067812 -0.7071067812 0 0">
+              <joint name="robot_left_joint4" type="hinge" axis="0 0 1" range="-2.1817 2.1817" damping="1.0" armature=".05" />
+              <inertial pos="0.0002 -0.0643 -0.019" mass="1.96" fullinertia="0.0087 0.0026 0.0083 0 0 0.0019" />
+              <geom type="mesh" mesh="enlight_v4_0" rgba="0.4862745098 0.4862745098 0.5294117647 1" group="2" contype="0" conaffinity="0" mass="0" />
+              <geom type="mesh" mesh="enlight_v4_1" rgba="0.968627451 0.968627451 0.968627451 1" group="2" contype="0" conaffinity="0" mass="0" />
+              <geom name="robot_left_link4_collision" type="mesh" mesh="enlight_c4" group="3" rgba=".3 .5 .5 1" mass="0" />
+              <body name="robot_left_link5" pos="0 -0.156 -0.037" quat="0.7071067812 0.7071067812 0 0">
+                <joint name="robot_left_joint5" type="hinge" axis="0 0 1" range="-6.3705 6.3705" damping="1.0" armature=".05" />
+                <inertial pos="0.0002 0.01 0.0841" mass="1.458" fullinertia="0.0053 0.0053 0.0014 0 0 0.0003" />
+                <geom type="mesh" mesh="enlight_v5_0" rgba="0.968627451 0.968627451 0.968627451 1" group="2" contype="0" conaffinity="0" mass="0" />
+                <geom type="mesh" mesh="enlight_v5_1" rgba="0.4862745098 0.4862745098 0.5294117647 1" group="2" contype="0" conaffinity="0" mass="0" />
+                <geom name="robot_left_link5_collision" type="mesh" mesh="enlight_c5" group="3" rgba=".3 .5 .5 1" mass="0" />
+                <body name="robot_left_link6" pos="0 -0.0261 0.124" quat="0.7071067812 0.7071067812 0 0">
+                  <joint name="robot_left_joint6" type="hinge" axis="0 0 1" range="-2.1817 2.1817" damping="1.0" armature=".05" />
+                  <inertial pos="0.0003 0.0691 -0.0169" mass="1.384" fullinertia="0.0041 0.0016 0.0039 0 0 -0.0008" />
+                  <geom type="mesh" mesh="enlight_v6_0" rgba="0.4862745098 0.4862745098 0.5294117647 1" group="2" contype="0" conaffinity="0" mass="0" />
+                  <geom type="mesh" mesh="enlight_v6_1" rgba="0.968627451 0.968627451 0.968627451 1" group="2" contype="0" conaffinity="0" mass="0" />
+                  <geom name="robot_left_link6_collision" type="mesh" mesh="enlight_c6" group="3" rgba=".3 .5 .5 1" mass="0" />
+                  <body name="robot_left_link7" pos="0 0.134 -0.0261" quat="0.7071067812 -0.7071067812 0 0">
+                    <joint name="robot_left_joint7" type="hinge" axis="0 0 1" range="-6.3705 6.3705" damping="1.0" armature=".05" />
+                    <inertial pos="0.0006 0 0.0105" mass="0.445" fullinertia="0.0037 0.0037 0.0004 0 0 0" />
+                    <geom type="mesh" mesh="enlight_v7_0" rgba="0.5019607843 1 1 1" group="2" contype="0" conaffinity="0" mass="0" />
+                    <geom type="mesh" mesh="enlight_v7_1" rgba="0.968627451 0.968627451 0.968627451 1" group="2" contype="0" conaffinity="0" mass="0" />
+                    <geom name="robot_left_link7_collision" type="mesh" mesh="enlight_c7" group="3" rgba=".3 .5 .5 1" mass="0" />
+                    <body name="robot_left_flange" pos="0 0 0.048" quat="1 0 0 0">
+                      <body name="robot_left_grav_base_link">
+                        <inertial pos="0 0 0.057" mass="1.186" fullinertia="0.003 0.003 0.001 0 0 -0" />
+                        <geom type="mesh" mesh="grav_v_base" pos="0 0 0" quat="0.7071067812 0 0 0.7071067812" rgba=".12 .14 .16 1" group="2" contype="0" conaffinity="0" mass="0" friction="1.3 .005 .0001" />
+                        <geom type="mesh" mesh="grav_c_base" pos="0 0 0" quat="0.7071067812 0 0 0.7071067812" rgba=".12 .14 .16 1" group="3" contype="1" conaffinity="1" mass="0" friction="1.3 .005 .0001" />
+                        <body name="robot_left_grav_tcp" pos="0 0 0.18" quat="1 0 0 0">
+                          <site name="robot_left_tcp" size=".008" rgba=".1 .8 .6 0" group="4" />
+                        </body>
+                        <body name="robot_left_left_outer_bar" pos="0 -0.0325 0.0825" quat="1 0 0 0">
+                          <inertial pos="0 0 0.029" mass="0.0001" fullinertia="1e-07 1e-07 1e-07 0 0 0" />
+                          <joint name="robot_left_left_outer_knuckle_joint" type="hinge" axis="1 0 0" range="-0.155 0.7854" damping="0.02" armature="0.002" />
+                          <geom type="mesh" mesh="grav_v_outer_bar" pos="0 0 0" quat="0.7071067812 0 0 0.7071067812" rgba=".12 .14 .16 1" group="2" contype="0" conaffinity="0" mass="0" friction="1.3 .005 .0001" />
+                          <body name="robot_left_left_finger_mount" pos="0 0 0.058" quat="1 0 0 0">
+                            <inertial pos="0 0 0" mass="0.0001" fullinertia="1e-07 1e-07 1e-07 0 0 0" />
+                            <joint name="robot_left_left_inner_finger_joint" type="hinge" axis="1 0 0" range="-0.7854 0.155" damping="0.02" armature="0.002" />
+                            <geom type="mesh" mesh="grav_v_finger_mount" pos="0 0 0" quat="0.7071067812 0 0 0.7071067812" rgba=".12 .14 .16 1" group="2" contype="0" conaffinity="0" mass="0" friction="1.3 .005 .0001" />
+                            <body name="robot_left_left_finger_tip" pos="0 0.010 0.0235" quat="1 0 0 0">
+                              <geom type="mesh" mesh="grav_v_finger_tip" pos="0 0 0" quat="0.7071067812 0 0 0.7071067812" rgba=".28 .30 .32 1" group="2" contype="0" conaffinity="0" mass="0" friction="1.3 .005 .0001" />
+                              <geom type="mesh" mesh="grav_c_finger_tip" pos="0 0 0" quat="0.7071067812 0 0 0.7071067812" rgba=".28 .30 .32 1" group="3" contype="1" conaffinity="1" mass="0" friction="1.3 .005 .0001" />
+                            </body>
+                          </body>
+                        </body>
+                        <body name="robot_left_left_inner_bar" pos="0 -0.0165 0.0995" quat="1 0 0 0">
+                          <inertial pos="0 0 0.029" mass="0.0001" fullinertia="1e-07 1e-07 1e-07 0 0 0" />
+                          <joint name="robot_left_left_inner_knuckle_joint" type="hinge" axis="1 0 0" range="-0.155 0.7854" damping="0.02" armature="0.002" />
+                          <geom type="mesh" mesh="grav_v_inner_bar" pos="0 0 0" quat="0.7071067812 0 0 0.7071067812" rgba=".12 .14 .16 1" group="2" contype="0" conaffinity="0" mass="0" friction="1.3 .005 .0001" />
+                        </body>
+                        <body name="robot_left_right_outer_bar" pos="0 0.0325 0.0825" quat="6.123233996e-17 0 0 1">
+                          <inertial pos="0 0 0.029" mass="0.0001" fullinertia="1e-07 1e-07 1e-07 0 0 0" />
+                          <joint name="robot_left_right_outer_knuckle_joint" type="hinge" axis="1 0 0" range="-0.155 0.7854" damping="0.02" armature="0.002" />
+                          <geom type="mesh" mesh="grav_v_outer_bar" pos="0 0 0" quat="0.7071067812 0 0 0.7071067812" rgba=".12 .14 .16 1" group="2" contype="0" conaffinity="0" mass="0" friction="1.3 .005 .0001" />
+                          <body name="robot_left_right_finger_mount" pos="0 0 0.058" quat="1 0 0 0">
+                            <inertial pos="0 0 0" mass="0.0001" fullinertia="1e-07 1e-07 1e-07 0 0 0" />
+                            <joint name="robot_left_right_inner_finger_joint" type="hinge" axis="1 0 0" range="-0.7854 0.155" damping="0.02" armature="0.002" />
+                            <geom type="mesh" mesh="grav_v_finger_mount" pos="0 0 0" quat="0.7071067812 0 0 0.7071067812" rgba=".12 .14 .16 1" group="2" contype="0" conaffinity="0" mass="0" friction="1.3 .005 .0001" />
+                            <body name="robot_left_right_finger_tip" pos="0 0.010 0.0235" quat="1 0 0 0">
+                              <geom type="mesh" mesh="grav_v_finger_tip" pos="0 0 0" quat="0.7071067812 0 0 0.7071067812" rgba=".28 .30 .32 1" group="2" contype="0" conaffinity="0" mass="0" friction="1.3 .005 .0001" />
+                              <geom type="mesh" mesh="grav_c_finger_tip" pos="0 0 0" quat="0.7071067812 0 0 0.7071067812" rgba=".28 .30 .32 1" group="3" contype="1" conaffinity="1" mass="0" friction="1.3 .005 .0001" />
+                            </body>
+                          </body>
+                        </body>
+                        <body name="robot_left_right_inner_bar" pos="0 0.0165 0.0995" quat="6.123233996e-17 0 0 1">
+                          <inertial pos="0 0 0.029" mass="0.0001" fullinertia="1e-07 1e-07 1e-07 0 0 0" />
+                          <joint name="robot_left_right_inner_knuckle_joint" type="hinge" axis="1 0 0" range="-0.155 0.7854" damping="0.02" armature="0.002" />
+                          <geom type="mesh" mesh="grav_v_inner_bar" pos="0 0 0" quat="0.7071067812 0 0 0.7071067812" rgba=".12 .14 .16 1" group="2" contype="0" conaffinity="0" mass="0" friction="1.3 .005 .0001" />
+                        </body>
+                        <body name="robot_left_unused_finger_width_link" pos="0 0 0" quat="1 0 0 0">
+                          <inertial pos="0 0 0" mass="0.0001" fullinertia="1e-07 1e-07 1e-07 0 0 0" />
+                          <joint name="robot_left_finger_width_joint" type="hinge" axis="1 0 0" range="0 0.100" damping="0.02" armature="0.002" />
+                        </body>
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+    <body name="robot_right_base" pos="0.38 0.68 0.74" quat="0.7071067812 0 0 -0.7071067812">
+      <inertial pos="-0.0001 0.0019 0.0721" mass="2.456" fullinertia="0.0072 0.0068 0.0048 0 0 -0.0002" />
+      <geom type="mesh" mesh="enlight_v0_0" rgba="0.968627451 0.968627451 0.968627451 1" group="2" contype="0" conaffinity="0" mass="0" />
+      <geom name="robot_right_link0_collision" type="mesh" mesh="enlight_c0" group="3" rgba=".3 .5 .5 1" mass="0" />
+      <body name="robot_right_link1" pos="0 0 0.146" quat="1 0 0 0">
+        <joint name="robot_right_joint1" type="hinge" axis="0 0 1" range="-6.3705 6.3705" damping="1.0" armature=".05" />
+        <inertial pos="0.0001 0.0105 0.0766" mass="2.484" fullinertia="0.0096 0.0094 0.0031 0 0 0.0007" />
+        <geom type="mesh" mesh="enlight_v1_0" rgba="0.4862745098 0.4862745098 0.5294117647 1" group="2" contype="0" conaffinity="0" mass="0" />
+        <geom type="mesh" mesh="enlight_v1_1" rgba="0.968627451 0.968627451 0.968627451 1" group="2" contype="0" conaffinity="0" mass="0" />
+        <geom name="robot_right_link1_collision" type="mesh" mesh="enlight_c1" group="3" rgba=".3 .5 .5 1" mass="0" />
+        <body name="robot_right_link2" pos="0 -0.037 0.114" quat="0.7071067812 0.7071067812 0 0">
+          <joint name="robot_right_joint2" type="hinge" axis="0 0 1" range="-2.1817 2.1817" damping="1.0" armature=".05" />
+          <inertial pos="0.0001 0.0861 -0.0262" mass="2.698" fullinertia="0.0133 0.0038 0.0129 0 0 -0.0022" />
+          <geom type="mesh" mesh="enlight_v2_0" rgba="0.4862745098 0.4862745098 0.5294117647 1" group="2" contype="0" conaffinity="0" mass="0" />
+          <geom type="mesh" mesh="enlight_v2_1" rgba="0.968627451 0.968627451 0.968627451 1" group="2" contype="0" conaffinity="0" mass="0" />
+          <geom name="robot_right_link2_collision" type="mesh" mesh="enlight_c2" group="3" rgba=".3 .5 .5 1" mass="0" />
+          <body name="robot_right_link3" pos="0 0.181 -0.037" quat="0.7071067812 -0.7071067812 0 0">
+            <joint name="robot_right_joint3" type="hinge" axis="0 0 1" range="-6.3705 6.3705" damping="1.0" armature=".05" />
+            <inertial pos="0.0001 -0.0105 0.073" mass="2.475" fullinertia="0.009 0.0088 0.0031 0 0 -0.0007" />
+            <geom type="mesh" mesh="enlight_v3_0" rgba="0.968627451 0.968627451 0.968627451 1" group="2" contype="0" conaffinity="0" mass="0" />
+            <geom type="mesh" mesh="enlight_v3_1" rgba="0.4862745098 0.4862745098 0.5294117647 1" group="2" contype="0" conaffinity="0" mass="0" />
+            <geom name="robot_right_link3_collision" type="mesh" mesh="enlight_c3" group="3" rgba=".3 .5 .5 1" mass="0" />
+            <body name="robot_right_link4" pos="0 0.037 0.109" quat="0.7071067812 -0.7071067812 0 0">
+              <joint name="robot_right_joint4" type="hinge" axis="0 0 1" range="-2.1817 2.1817" damping="1.0" armature=".05" />
+              <inertial pos="0.0002 -0.0643 -0.019" mass="1.96" fullinertia="0.0087 0.0026 0.0083 0 0 0.0019" />
+              <geom type="mesh" mesh="enlight_v4_0" rgba="0.4862745098 0.4862745098 0.5294117647 1" group="2" contype="0" conaffinity="0" mass="0" />
+              <geom type="mesh" mesh="enlight_v4_1" rgba="0.968627451 0.968627451 0.968627451 1" group="2" contype="0" conaffinity="0" mass="0" />
+              <geom name="robot_right_link4_collision" type="mesh" mesh="enlight_c4" group="3" rgba=".3 .5 .5 1" mass="0" />
+              <body name="robot_right_link5" pos="0 -0.156 -0.037" quat="0.7071067812 0.7071067812 0 0">
+                <joint name="robot_right_joint5" type="hinge" axis="0 0 1" range="-6.3705 6.3705" damping="1.0" armature=".05" />
+                <inertial pos="0.0002 0.01 0.0841" mass="1.458" fullinertia="0.0053 0.0053 0.0014 0 0 0.0003" />
+                <geom type="mesh" mesh="enlight_v5_0" rgba="0.968627451 0.968627451 0.968627451 1" group="2" contype="0" conaffinity="0" mass="0" />
+                <geom type="mesh" mesh="enlight_v5_1" rgba="0.4862745098 0.4862745098 0.5294117647 1" group="2" contype="0" conaffinity="0" mass="0" />
+                <geom name="robot_right_link5_collision" type="mesh" mesh="enlight_c5" group="3" rgba=".3 .5 .5 1" mass="0" />
+                <body name="robot_right_link6" pos="0 -0.0261 0.124" quat="0.7071067812 0.7071067812 0 0">
+                  <joint name="robot_right_joint6" type="hinge" axis="0 0 1" range="-2.1817 2.1817" damping="1.0" armature=".05" />
+                  <inertial pos="0.0003 0.0691 -0.0169" mass="1.384" fullinertia="0.0041 0.0016 0.0039 0 0 -0.0008" />
+                  <geom type="mesh" mesh="enlight_v6_0" rgba="0.4862745098 0.4862745098 0.5294117647 1" group="2" contype="0" conaffinity="0" mass="0" />
+                  <geom type="mesh" mesh="enlight_v6_1" rgba="0.968627451 0.968627451 0.968627451 1" group="2" contype="0" conaffinity="0" mass="0" />
+                  <geom name="robot_right_link6_collision" type="mesh" mesh="enlight_c6" group="3" rgba=".3 .5 .5 1" mass="0" />
+                  <body name="robot_right_link7" pos="0 0.134 -0.0261" quat="0.7071067812 -0.7071067812 0 0">
+                    <joint name="robot_right_joint7" type="hinge" axis="0 0 1" range="-6.3705 6.3705" damping="1.0" armature=".05" />
+                    <inertial pos="0.0006 0 0.0105" mass="0.445" fullinertia="0.0037 0.0037 0.0004 0 0 0" />
+                    <geom type="mesh" mesh="enlight_v7_0" rgba="0.5019607843 1 1 1" group="2" contype="0" conaffinity="0" mass="0" />
+                    <geom type="mesh" mesh="enlight_v7_1" rgba="0.968627451 0.968627451 0.968627451 1" group="2" contype="0" conaffinity="0" mass="0" />
+                    <geom name="robot_right_link7_collision" type="mesh" mesh="enlight_c7" group="3" rgba=".3 .5 .5 1" mass="0" />
+                    <body name="robot_right_flange" pos="0 0 0.048" quat="1 0 0 0">
+                      <body name="robot_right_grav_base_link">
+                        <inertial pos="0 0 0.057" mass="1.186" fullinertia="0.003 0.003 0.001 0 0 -0" />
+                        <geom type="mesh" mesh="grav_v_base" pos="0 0 0" quat="0.7071067812 0 0 0.7071067812" rgba=".12 .14 .16 1" group="2" contype="0" conaffinity="0" mass="0" friction="1.3 .005 .0001" />
+                        <geom type="mesh" mesh="grav_c_base" pos="0 0 0" quat="0.7071067812 0 0 0.7071067812" rgba=".12 .14 .16 1" group="3" contype="1" conaffinity="1" mass="0" friction="1.3 .005 .0001" />
+                        <body name="robot_right_grav_tcp" pos="0 0 0.18" quat="1 0 0 0">
+                          <site name="robot_right_tcp" size=".008" rgba=".1 .8 .6 0" group="4" />
+                        </body>
+                        <body name="robot_right_left_outer_bar" pos="0 -0.0325 0.0825" quat="1 0 0 0">
+                          <inertial pos="0 0 0.029" mass="0.0001" fullinertia="1e-07 1e-07 1e-07 0 0 0" />
+                          <joint name="robot_right_left_outer_knuckle_joint" type="hinge" axis="1 0 0" range="-0.155 0.7854" damping="0.02" armature="0.002" />
+                          <geom type="mesh" mesh="grav_v_outer_bar" pos="0 0 0" quat="0.7071067812 0 0 0.7071067812" rgba=".12 .14 .16 1" group="2" contype="0" conaffinity="0" mass="0" friction="1.3 .005 .0001" />
+                          <body name="robot_right_left_finger_mount" pos="0 0 0.058" quat="1 0 0 0">
+                            <inertial pos="0 0 0" mass="0.0001" fullinertia="1e-07 1e-07 1e-07 0 0 0" />
+                            <joint name="robot_right_left_inner_finger_joint" type="hinge" axis="1 0 0" range="-0.7854 0.155" damping="0.02" armature="0.002" />
+                            <geom type="mesh" mesh="grav_v_finger_mount" pos="0 0 0" quat="0.7071067812 0 0 0.7071067812" rgba=".12 .14 .16 1" group="2" contype="0" conaffinity="0" mass="0" friction="1.3 .005 .0001" />
+                            <body name="robot_right_left_finger_tip" pos="0 0.010 0.0235" quat="1 0 0 0">
+                              <geom type="mesh" mesh="grav_v_finger_tip" pos="0 0 0" quat="0.7071067812 0 0 0.7071067812" rgba=".28 .30 .32 1" group="2" contype="0" conaffinity="0" mass="0" friction="1.3 .005 .0001" />
+                              <geom type="mesh" mesh="grav_c_finger_tip" pos="0 0 0" quat="0.7071067812 0 0 0.7071067812" rgba=".28 .30 .32 1" group="3" contype="1" conaffinity="1" mass="0" friction="1.3 .005 .0001" />
+                            </body>
+                          </body>
+                        </body>
+                        <body name="robot_right_left_inner_bar" pos="0 -0.0165 0.0995" quat="1 0 0 0">
+                          <inertial pos="0 0 0.029" mass="0.0001" fullinertia="1e-07 1e-07 1e-07 0 0 0" />
+                          <joint name="robot_right_left_inner_knuckle_joint" type="hinge" axis="1 0 0" range="-0.155 0.7854" damping="0.02" armature="0.002" />
+                          <geom type="mesh" mesh="grav_v_inner_bar" pos="0 0 0" quat="0.7071067812 0 0 0.7071067812" rgba=".12 .14 .16 1" group="2" contype="0" conaffinity="0" mass="0" friction="1.3 .005 .0001" />
+                        </body>
+                        <body name="robot_right_right_outer_bar" pos="0 0.0325 0.0825" quat="6.123233996e-17 0 0 1">
+                          <inertial pos="0 0 0.029" mass="0.0001" fullinertia="1e-07 1e-07 1e-07 0 0 0" />
+                          <joint name="robot_right_right_outer_knuckle_joint" type="hinge" axis="1 0 0" range="-0.155 0.7854" damping="0.02" armature="0.002" />
+                          <geom type="mesh" mesh="grav_v_outer_bar" pos="0 0 0" quat="0.7071067812 0 0 0.7071067812" rgba=".12 .14 .16 1" group="2" contype="0" conaffinity="0" mass="0" friction="1.3 .005 .0001" />
+                          <body name="robot_right_right_finger_mount" pos="0 0 0.058" quat="1 0 0 0">
+                            <inertial pos="0 0 0" mass="0.0001" fullinertia="1e-07 1e-07 1e-07 0 0 0" />
+                            <joint name="robot_right_right_inner_finger_joint" type="hinge" axis="1 0 0" range="-0.7854 0.155" damping="0.02" armature="0.002" />
+                            <geom type="mesh" mesh="grav_v_finger_mount" pos="0 0 0" quat="0.7071067812 0 0 0.7071067812" rgba=".12 .14 .16 1" group="2" contype="0" conaffinity="0" mass="0" friction="1.3 .005 .0001" />
+                            <body name="robot_right_right_finger_tip" pos="0 0.010 0.0235" quat="1 0 0 0">
+                              <geom type="mesh" mesh="grav_v_finger_tip" pos="0 0 0" quat="0.7071067812 0 0 0.7071067812" rgba=".28 .30 .32 1" group="2" contype="0" conaffinity="0" mass="0" friction="1.3 .005 .0001" />
+                              <geom type="mesh" mesh="grav_c_finger_tip" pos="0 0 0" quat="0.7071067812 0 0 0.7071067812" rgba=".28 .30 .32 1" group="3" contype="1" conaffinity="1" mass="0" friction="1.3 .005 .0001" />
+                            </body>
+                          </body>
+                        </body>
+                        <body name="robot_right_right_inner_bar" pos="0 0.0165 0.0995" quat="6.123233996e-17 0 0 1">
+                          <inertial pos="0 0 0.029" mass="0.0001" fullinertia="1e-07 1e-07 1e-07 0 0 0" />
+                          <joint name="robot_right_right_inner_knuckle_joint" type="hinge" axis="1 0 0" range="-0.155 0.7854" damping="0.02" armature="0.002" />
+                          <geom type="mesh" mesh="grav_v_inner_bar" pos="0 0 0" quat="0.7071067812 0 0 0.7071067812" rgba=".12 .14 .16 1" group="2" contype="0" conaffinity="0" mass="0" friction="1.3 .005 .0001" />
+                        </body>
+                        <body name="robot_right_unused_finger_width_link" pos="0 0 0" quat="1 0 0 0">
+                          <inertial pos="0 0 0" mass="0.0001" fullinertia="1e-07 1e-07 1e-07 0 0 0" />
+                          <joint name="robot_right_finger_width_joint" type="hinge" axis="1 0 0" range="0 0.100" damping="0.02" armature="0.002" />
+                        </body>
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <position class="fr3_fr3" name="human_left_fr3_joint1" joint="human_left_fr3_joint1" kp="4500" kv="450" forcerange="-87 87" />
+    <position class="fr3_fr3" name="human_left_fr3_joint2" joint="human_left_fr3_joint2" kp="4500" kv="450" forcerange="-87 87" />
+    <position class="fr3_fr3" name="human_left_fr3_joint3" joint="human_left_fr3_joint3" kp="3500" kv="350" forcerange="-87 87" />
+    <position class="fr3_fr3" name="human_left_fr3_joint4" joint="human_left_fr3_joint4" kp="3500" kv="350" forcerange="-87 87" />
+    <position class="fr3_fr3" name="human_left_fr3_joint5" joint="human_left_fr3_joint5" kp="2000" kv="200" forcerange="-12 12" />
+    <position class="fr3_fr3" name="human_left_fr3_joint6" joint="human_left_fr3_joint6" kp="2000" kv="200" forcerange="-12 12" />
+    <position class="fr3_fr3" name="human_left_fr3_joint7" joint="human_left_fr3_joint7" kp="2000" kv="200" forcerange="-12 12" />
+    <position name="human_left_gripper1" joint="human_left_finger_joint1" kp="600" kv="20" ctrlrange="0 0.04" forcerange="-30 30" />
+    <position name="human_left_gripper2" joint="human_left_finger_joint2" kp="600" kv="20" ctrlrange="0 0.04" forcerange="-30 30" />
+    <position class="fr3_fr3" name="human_right_fr3_joint1" joint="human_right_fr3_joint1" kp="4500" kv="450" forcerange="-87 87" />
+    <position class="fr3_fr3" name="human_right_fr3_joint2" joint="human_right_fr3_joint2" kp="4500" kv="450" forcerange="-87 87" />
+    <position class="fr3_fr3" name="human_right_fr3_joint3" joint="human_right_fr3_joint3" kp="3500" kv="350" forcerange="-87 87" />
+    <position class="fr3_fr3" name="human_right_fr3_joint4" joint="human_right_fr3_joint4" kp="3500" kv="350" forcerange="-87 87" />
+    <position class="fr3_fr3" name="human_right_fr3_joint5" joint="human_right_fr3_joint5" kp="2000" kv="200" forcerange="-12 12" />
+    <position class="fr3_fr3" name="human_right_fr3_joint6" joint="human_right_fr3_joint6" kp="2000" kv="200" forcerange="-12 12" />
+    <position class="fr3_fr3" name="human_right_fr3_joint7" joint="human_right_fr3_joint7" kp="2000" kv="200" forcerange="-12 12" />
+    <position name="human_right_gripper1" joint="human_right_finger_joint1" kp="600" kv="20" ctrlrange="0 0.04" forcerange="-30 30" />
+    <position name="human_right_gripper2" joint="human_right_finger_joint2" kp="600" kv="20" ctrlrange="0 0.04" forcerange="-30 30" />
+    <position name="robot_left_joint1" joint="robot_left_joint1" kp="2200" kv="150" ctrlrange="-6.3705 6.3705" forcerange="-100 100" />
+    <position name="robot_left_joint2" joint="robot_left_joint2" kp="2200" kv="150" ctrlrange="-2.1817 2.1817" forcerange="-100 100" />
+    <position name="robot_left_joint3" joint="robot_left_joint3" kp="2200" kv="150" ctrlrange="-6.3705 6.3705" forcerange="-100 100" />
+    <position name="robot_left_joint4" joint="robot_left_joint4" kp="2200" kv="150" ctrlrange="-2.1817 2.1817" forcerange="-100 100" />
+    <position name="robot_left_joint5" joint="robot_left_joint5" kp="1000" kv="70" ctrlrange="-6.3705 6.3705" forcerange="-21 21" />
+    <position name="robot_left_joint6" joint="robot_left_joint6" kp="1000" kv="70" ctrlrange="-2.1817 2.1817" forcerange="-21 21" />
+    <position name="robot_left_joint7" joint="robot_left_joint7" kp="1000" kv="70" ctrlrange="-6.3705 6.3705" forcerange="-21 21" />
+    <position name="robot_left_gripper" joint="robot_left_finger_width_joint" kp="300" kv="15" ctrlrange="0 .1" forcerange="-80 80" />
+    <position name="robot_right_joint1" joint="robot_right_joint1" kp="2200" kv="150" ctrlrange="-6.3705 6.3705" forcerange="-100 100" />
+    <position name="robot_right_joint2" joint="robot_right_joint2" kp="2200" kv="150" ctrlrange="-2.1817 2.1817" forcerange="-100 100" />
+    <position name="robot_right_joint3" joint="robot_right_joint3" kp="2200" kv="150" ctrlrange="-6.3705 6.3705" forcerange="-100 100" />
+    <position name="robot_right_joint4" joint="robot_right_joint4" kp="2200" kv="150" ctrlrange="-2.1817 2.1817" forcerange="-100 100" />
+    <position name="robot_right_joint5" joint="robot_right_joint5" kp="1000" kv="70" ctrlrange="-6.3705 6.3705" forcerange="-21 21" />
+    <position name="robot_right_joint6" joint="robot_right_joint6" kp="1000" kv="70" ctrlrange="-2.1817 2.1817" forcerange="-21 21" />
+    <position name="robot_right_joint7" joint="robot_right_joint7" kp="1000" kv="70" ctrlrange="-6.3705 6.3705" forcerange="-21 21" />
+    <position name="robot_right_gripper" joint="robot_right_finger_width_joint" kp="300" kv="15" ctrlrange="0 .1" forcerange="-80 80" />
+  </actuator>
+  <contact>
+    <exclude body1="human_left_fr3_link0" body2="human_left_fr3_link1" />
+    <exclude body1="human_right_fr3_link0" body2="human_right_fr3_link1" />
+    <exclude body1="robot_left_base" body2="robot_left_link1" />
+    <exclude body1="robot_right_base" body2="robot_right_link1" />
+  </contact>
+  <equality>
+    <joint name="robot_left_mimic_left_outer_knuckle_joint" joint1="robot_left_left_outer_knuckle_joint" joint2="robot_left_finger_width_joint" polycoef="-0.155 9.404 0 0 0" solref=".005 1" solimp=".99 .999 .001" />
+    <joint name="robot_left_mimic_left_inner_knuckle_joint" joint1="robot_left_left_inner_knuckle_joint" joint2="robot_left_finger_width_joint" polycoef="-0.155 9.404 0 0 0" solref=".005 1" solimp=".99 .999 .001" />
+    <joint name="robot_left_mimic_left_inner_finger_joint" joint1="robot_left_left_inner_finger_joint" joint2="robot_left_finger_width_joint" polycoef="0.155 -9.404 0 0 0" solref=".005 1" solimp=".99 .999 .001" />
+    <joint name="robot_left_mimic_right_outer_knuckle_joint" joint1="robot_left_right_outer_knuckle_joint" joint2="robot_left_finger_width_joint" polycoef="-0.155 9.404 0 0 0" solref=".005 1" solimp=".99 .999 .001" />
+    <joint name="robot_left_mimic_right_inner_knuckle_joint" joint1="robot_left_right_inner_knuckle_joint" joint2="robot_left_finger_width_joint" polycoef="-0.155 9.404 0 0 0" solref=".005 1" solimp=".99 .999 .001" />
+    <joint name="robot_left_mimic_right_inner_finger_joint" joint1="robot_left_right_inner_finger_joint" joint2="robot_left_finger_width_joint" polycoef="0.155 -9.404 0 0 0" solref=".005 1" solimp=".99 .999 .001" />
+    <joint name="robot_right_mimic_left_outer_knuckle_joint" joint1="robot_right_left_outer_knuckle_joint" joint2="robot_right_finger_width_joint" polycoef="-0.155 9.404 0 0 0" solref=".005 1" solimp=".99 .999 .001" />
+    <joint name="robot_right_mimic_left_inner_knuckle_joint" joint1="robot_right_left_inner_knuckle_joint" joint2="robot_right_finger_width_joint" polycoef="-0.155 9.404 0 0 0" solref=".005 1" solimp=".99 .999 .001" />
+    <joint name="robot_right_mimic_left_inner_finger_joint" joint1="robot_right_left_inner_finger_joint" joint2="robot_right_finger_width_joint" polycoef="0.155 -9.404 0 0 0" solref=".005 1" solimp=".99 .999 .001" />
+    <joint name="robot_right_mimic_right_outer_knuckle_joint" joint1="robot_right_right_outer_knuckle_joint" joint2="robot_right_finger_width_joint" polycoef="-0.155 9.404 0 0 0" solref=".005 1" solimp=".99 .999 .001" />
+    <joint name="robot_right_mimic_right_inner_knuckle_joint" joint1="robot_right_right_inner_knuckle_joint" joint2="robot_right_finger_width_joint" polycoef="-0.155 9.404 0 0 0" solref=".005 1" solimp=".99 .999 .001" />
+    <joint name="robot_right_mimic_right_inner_finger_joint" joint1="robot_right_right_inner_finger_joint" joint2="robot_right_finger_width_joint" polycoef="0.155 -9.404 0 0 0" solref=".005 1" solimp=".99 .999 .001" />
+  </equality>
+  <keyframe>
+    <key name="home" qpos="-0.08 -0.19 0.746 1 0 0 0 -0.62 -0.08 0.741 1 0 0 0 0.63 0.03 0.741 1 0 0 0 0.29 0.04 0.733 1 0 0 0 0.31 -0.15 0.745 1 0 0 0 -0.8924110025 -0.1345086614 0.8776267346 -2.298538716 0.1290844017 2.208582023 2.259705362 0.04 0.04 -0.8924110025 -0.1345086614 0.8776267346 -2.298538716 0.1290844017 2.208582023 2.259705362 0.04 0.04 0.3211495147 -0.7742793609 -1.085363665 0.5948586974 0.7448351972 -1.992010836 1.317663126 0.69136 -0.69136 0.69136 0.69136 -0.69136 0.69136 0.09 0.3211495147 -0.7742793609 -1.085363665 0.5948586974 0.7448351972 -1.992010836 1.317663126 0.69136 -0.69136 0.69136 0.69136 -0.69136 0.69136 0.09" ctrl="-0.8924110025 -0.1345086614 0.8776267346 -2.298538716 0.1290844017 2.208582023 2.259705362 0.04 0.04 -0.8924110025 -0.1345086614 0.8776267346 -2.298538716 0.1290844017 2.208582023 2.259705362 0.04 0.04 0.3211495147 -0.7742793609 -1.085363665 0.5948586974 0.7448351972 -1.992010836 1.317663126 0.09 0.3211495147 -0.7742793609 -1.085363665 0.5948586974 0.7448351972 -1.992010836 1.317663126 0.09" />
+  </keyframe>
+</mujoco>

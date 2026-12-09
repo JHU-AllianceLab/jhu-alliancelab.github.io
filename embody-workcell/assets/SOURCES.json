@@ -1,0 +1,20 @@
+{
+  "franka": {
+    "url": "https://github.com/google-deepmind/mujoco_menagerie",
+    "commit": "526cc497b73413ecd990200b926be9357c6e6b26",
+    "folders": [
+      "franka_fr3",
+      "franka_emika_panda"
+    ]
+  },
+  "flexiv": {
+    "url": "https://github.com/flexivrobotics/flexiv_description",
+    "commit": "4345ffdffafdd09444564be620d6a577abf906f8",
+    "folders": [
+      "config/Enlight-L",
+      "meshes/Enlight-L",
+      "meshes/Grav",
+      "urdf/common"
+    ]
+  }
+}
