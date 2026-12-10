@@ -1446,6 +1446,7 @@ ul.news-list {
   box-shadow: var(--shadow-sm);
   z-index: 1;
   will-change: transform, opacity;
+  cursor: zoom-in;
 
   img {
     width: 100%;
@@ -1479,6 +1480,87 @@ ul.news-list {
   transform: scale(.92);
   transition: opacity .6s ease .2s, transform .8s ease;
   z-index: 0;
+}
+
+// Click-to-enlarge viewer
+.pf-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 15, 45, 0);
+  transition: background .25s ease;
+  cursor: zoom-out;
+
+  &[hidden] { display: none; }
+  &.open { background: rgba(0, 15, 45, .9); }
+
+  figure {
+    margin: 0;
+    text-align: center;
+    cursor: default;
+    pointer-events: none;
+  }
+
+  img {
+    display: block;
+    max-width: 92vw;
+    max-height: 82vh;
+    border-radius: 8px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, .5);
+    transition: transform .4s cubic-bezier(.2, .9, .3, 1);
+    pointer-events: auto;
+  }
+
+  figcaption {
+    margin-top: .8rem;
+    color: #fff;
+    font-size: 1rem;
+    opacity: 0;
+    transition: opacity .3s ease .15s;
+  }
+
+  &.open figcaption { opacity: 1; }
+}
+
+.pf-lb-close,
+.pf-lb-nav {
+  position: absolute;
+  border: 0;
+  background: rgba(255, 255, 255, .12);
+  color: #fff;
+  line-height: 1;
+  cursor: pointer;
+  border-radius: 50%;
+  transition: background .2s;
+
+  &:hover { background: rgba(255, 255, 255, .28); }
+}
+
+.pf-lb-close {
+  top: 1rem;
+  right: 1rem;
+  width: 2.6rem;
+  height: 2.6rem;
+  font-size: 1.8rem;
+}
+
+.pf-lb-nav {
+  top: 50%;
+  width: 2.8rem;
+  height: 2.8rem;
+  margin-top: -1.4rem;
+  font-size: 2rem;
+  padding-bottom: .2rem;
+}
+
+.pf-lb-prev { left: 1rem; }
+.pf-lb-next { right: 1rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .pf-lightbox, .pf-lightbox img, .pf-lightbox figcaption { transition: none; }
 }
 
 // Compact variant (People page, beside the PI card)

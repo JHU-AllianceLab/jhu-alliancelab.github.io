@@ -46,6 +46,7 @@
   function makeImg(idx) {
     var fig = document.createElement('figure');
     fig.className = 'pf-photo';
+    fig.dataset.idx = idx;
     var img = document.createElement('img');
     img.src = photos[idx].src;
     img.alt = photos[idx].caption || 'Alliance AI Lab';
@@ -99,6 +100,81 @@
       setTimeout(function () { place(tileIdx, nextPhoto(), true); }, n * 350);
     });
   }
+
+  // ── Click a photo to zoom it up large (one shared viewer per page) ──
+  if (!window.pfLightbox) {
+    var lb = document.createElement('div');
+    lb.className = 'pf-lightbox';
+    lb.hidden = true;
+    lb.setAttribute('role', 'dialog');
+    lb.setAttribute('aria-modal', 'true');
+    lb.setAttribute('aria-label', 'Photo viewer');
+    lb.innerHTML = '<button class="pf-lb-close" aria-label="Close">&times;</button>' +
+      '<button class="pf-lb-nav pf-lb-prev" aria-label="Previous photo">&#8249;</button>' +
+      '<figure><img alt=""><figcaption></figcaption></figure>' +
+      '<button class="pf-lb-nav pf-lb-next" aria-label="Next photo">&#8250;</button>';
+    document.body.appendChild(lb);
+    var lbImg = lb.querySelector('img'), lbCap = lb.querySelector('figcaption');
+    var list = [], cur = 0, closing = null;
+    var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function label(p) { return [p.caption, p.date].filter(Boolean).join(' \u00b7 '); }
+    function show(i) {
+      cur = (i + list.length) % list.length;
+      lbImg.src = list[cur].src;
+      lbImg.alt = list[cur].caption || 'Alliance Lab';
+      lbCap.textContent = label(list[cur]);
+    }
+    function open(photoList, i, from) {
+      clearTimeout(closing);
+      list = photoList;
+      show(i);
+      lb.hidden = false;
+      document.body.style.overflow = 'hidden';
+      var go = function () {
+        lb.classList.add('open');
+        if (!from || still) return;
+        // zoom out of the thumbnail: start at its size and position, then grow
+        var a = from.getBoundingClientRect(), b = lbImg.getBoundingClientRect();
+        if (!b.width) return;
+        var k = a.width / b.width;
+        lbImg.style.transition = 'none';
+        lbImg.style.transform = 'translate(' + (a.left + a.width / 2 - b.left - b.width / 2) + 'px,' +
+          (a.top + a.height / 2 - b.top - b.height / 2) + 'px) scale(' + k + ')';
+        lbImg.getBoundingClientRect();
+        lbImg.style.transition = '';
+        lbImg.style.transform = '';
+      };
+      // run once the picture has dimensions (it is normally already cached from the tile)
+      var started = false;
+      var once = function () { if (!started) { started = true; go(); } };
+      if (lbImg.complete && lbImg.naturalWidth) once();
+      else { lbImg.onload = once; lbImg.onerror = once; setTimeout(once, 800); }
+      lb.querySelector('.pf-lb-close').focus();
+    }
+    function close() {
+      lb.classList.remove('open');
+      document.body.style.overflow = '';
+      closing = setTimeout(function () { lb.hidden = true; }, 250);
+    }
+    lb.addEventListener('click', function (e) {
+      if (e.target.closest('.pf-lb-prev')) show(cur - 1);
+      else if (e.target.closest('.pf-lb-next')) show(cur + 1);
+      else if (!e.target.closest('img')) close();   // backdrop, close button
+    });
+    document.addEventListener('keydown', function (e) {
+      if (lb.hidden) return;
+      if (e.key === 'Escape') close();
+      else if (e.key === 'ArrowLeft') show(cur - 1);
+      else if (e.key === 'ArrowRight') show(cur + 1);
+    });
+    window.pfLightbox = { open: open };
+  }
+  root.addEventListener('click', function (e) {
+    var fig = e.target.closest('.pf-photo');
+    if (!fig || fig.classList.contains('pf-out')) return;
+    window.pfLightbox.open(photos, +fig.dataset.idx, fig);
+  });
 
   // first fill: distinct photos in every tile
   var first = shuffle(order.slice());
