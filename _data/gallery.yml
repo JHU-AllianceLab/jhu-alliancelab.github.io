@@ -1,0 +1,40 @@
+# Photos for the "Memories" fly-in section on the homepage and the People page.
+# Add photos as `src` (path under the site root) plus an optional `caption` and `date` (YYYY-MM-DD, shown as "Oct 2026").
+# Keep each image around 1400 px on the long side and under 500 KB.
+- src: img/memories/hcr-fall-2026.jpg
+  caption: Human-Centered Robotics, Fall 2026
+- src: img/memories/hcr-lecture-1.jpg
+  caption: Teaching HCR
+  date: 2026-08-31
+- src: img/memories/hcr-lecture-2.jpg
+  caption: HCR lecture
+  date: 2026-08-31
+- src: img/memories/robots.jpg
+  caption: The robot family
+- src: img/memories/lab-selfie.jpg
+  caption: Jaime's lab visit
+  date: 2026-11-11
+- src: img/memories/lab-day.jpg
+  caption: RSS push
+  date: 2026-12-02
+- src: img/memories/lab-visit.jpg
+  caption: Rahul's lab visit
+  date: 2026-11-01
+- src: img/memories/iros-2026.jpg
+  caption: IROS 2026
+  date: 2026-10-01
+- src: img/memories/hybrid-meeting.jpg
+  caption: Lab meeting with David
+  date: 2026-10-21
+- src: img/memories/sunset.jpg
+  caption: Sunset break
+  date: 2026-11-02
+- src: img/memories/lab-lunch.jpg
+  caption: Intern lunch
+  date: 2026-07-06
+- src: img/memories/group-dinner.jpg
+  caption: Group dinner
+  date: 2026-08-28
+- src: img/memories/team-dinner.jpg
+  caption: Thanksgiving dinner
+  date: 2026-11-18

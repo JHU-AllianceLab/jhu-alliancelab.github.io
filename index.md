@@ -77,14 +77,21 @@ We are proud to be part of the [Data Science and AI Institute](https://ai.jhu.ed
 </div>
 
 
+# Memories
+{% include photo-flyin.html %}
+
+
 # News
 
 <ul class="news-list">
+  <!-- <li><span class="news-date">Dec 2026</span> <span>The Alliance Lab has received LLM support from OpenAI and Anthropic university programs, and robot donations from Unitree, DeepRobotics, and Wuji. Thank you!</span></li> -->
+  <li><span class="news-date">Nov 2026</span> <span>Prof. Haimin Hu is featured in the <a href="https://www.cs.jhu.edu/news/new-faculty-qa-haimin-hu/">JHU Computer Science New Faculty Q&amp;A</a>.</span></li>
+  <li><span class="news-date">Sep 2026</span> <span>The Alliance Lab is affiliated with the <a href="https://roboracer.ai/">RoboRacer Foundation</a>.</span></li>
   <li><span class="news-date">Sep 2026</span> <span>Our <a href="https://ai-coaching-drone-racing.github.io/">AI coaching for FPV drone racing work</a> was accepted to CoRL 2026.</span></li>
-  <li><span class="news-date">Aug 2026</span> <span>The inaugural cohort of PhD students, <a href="https://zizhe.io/">Zizhe</a>, <a href="https://danny-zyh.github.io/">Yuanhong</a>, <a href="https://bethalageetachandraraju.github.io/">Geeta</a>, and <a href="https://www.linkedin.com/in/shereiff-garrett-b-s-393429230">Shereiff</a> joined the Alliance AI Lab. Welcome!</span></li>
-  <!-- <li><span class="news-date">Aug 2026</span> <span>The Alliance AI Lab is selected to join <a href="https://www.apodex.com/frontier-program">the Apodex Frontier Program</a>.</span></li> -->
-  <li><span class="news-date">Jul 2026</span> <span>The Alliance AI Lab is affiliated with <a href="https://iaseai.org/affiliates">the International Association for Safe & Ethical AI (IASEAI)</a>.</span></li>
-  <li><span class="news-date">Mar 2026</span> The Alliance AI Lab website is launched!</li>
+  <li><span class="news-date">Aug 2026</span> <span>The inaugural cohort of PhD students, <a href="https://zizhe.io/">Zizhe</a>, <a href="https://danny-zyh.github.io/">Yuanhong</a>, <a href="https://bethalageetachandraraju.github.io/">Geeta</a>, and <a href="https://www.linkedin.com/in/shereiff-garrett-b-s-393429230">Shereiff</a> joined the Alliance Lab. Welcome!</span></li>
+  <!-- <li><span class="news-date">Aug 2026</span> <span>The Alliance Lab is selected to join <a href="https://www.apodex.com/frontier-program">the Apodex Frontier Program</a>.</span></li> -->
+  <li><span class="news-date">Jul 2026</span> <span>The Alliance Lab is affiliated with <a href="https://iaseai.org/affiliates">the International Association for Safe & Ethical AI (IASEAI)</a>.</span></li>
+  <li><span class="news-date">Mar 2026</span> The Alliance Lab website is launched!</li>
 </ul>
 
 <div class="linkedin-scroll">
@@ -212,5 +219,3 @@ We are proud to be part of the [Data Science and AI Institute](https://ai.jhu.ed
   </div>
 
 </div>
-
-

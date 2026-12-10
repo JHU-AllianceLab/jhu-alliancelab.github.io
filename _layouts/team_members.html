@@ -5,11 +5,11 @@ show_sidebar: false
 
 {{ page.content }}
 
-<h2 class="team-section-title">Principal Investigator</h2>
-<div class="columns is-multiline">
-  {% assign sorted_pi = site.team | where:"category","pi" %}
-  {% for product in sorted_pi %}
-  <div class="column is-3-desktop is-6-tablet reveal delay-1">
+<div class="columns pi-memories-row">
+  <div class="column is-3-desktop is-12-tablet reveal delay-1">
+    <h2 class="team-section-title">Principal Investigator</h2>
+    {% assign sorted_pi = site.team | where:"category","pi" %}
+    {% for product in sorted_pi %}
     <a href="{% if product.external_link %}{{ product.external_link }}{% else %}{{ product.url | absolute_url }}{% endif %}"
       {% if product.external_link %}target="_blank" rel="noopener" {% endif %}>
       <div class="card team-card">
@@ -31,8 +31,12 @@ show_sidebar: false
         </div>
       </div>
     </a>
+    {% endfor %}
   </div>
-  {% endfor %}
+  <div class="column is-9-desktop is-12-tablet pi-memories reveal delay-2">
+    <h2 class="team-section-title">Memories</h2>
+    {% include photo-flyin.html id="photo-flyin-people" compact=true %}
+  </div>
 </div>
 
 {% include hover-image-swap.html %}

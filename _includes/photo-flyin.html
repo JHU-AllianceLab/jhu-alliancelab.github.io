@@ -1,0 +1,121 @@
+{% assign photos = site.data.gallery %}
+{% assign pf_id = include.id | default: "photo-flyin" %}
+{% if photos and photos.size > 0 %}
+<div class="photo-flyin{% if include.compact %} photo-flyin--compact{% endif %}" id="{{ pf_id }}" aria-label="Photos from the lab">
+  <div class="pf-tile pf-a"></div>
+  <div class="pf-tile pf-b"></div>
+  <div class="pf-tile pf-c"></div>
+  <div class="pf-tile pf-d"></div>
+  <div class="pf-tile pf-e"></div>
+  <div class="pf-tile pf-f"></div>
+</div>
+
+<script>
+// ── Lab photos: periodically fly a few new pictures in, in random order ──
+(function () {
+  var root = document.getElementById('{{ pf_id }}');
+  if (!root) return;
+  var photos = [
+    {% for p in photos %}{ src: "{{ p.src | relative_url }}", caption: {{ p.caption | default: "" | jsonify }}, date: {{ p.date | date: "%b %Y" | jsonify }} }{% unless forloop.last %},{% endunless %}
+    {% endfor %}
+  ];
+  var tiles = Array.prototype.slice.call(root.querySelectorAll('.pf-tile'));
+  var INTERVAL = 3800;            // ms between waves
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function shuffle(a) {
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+  function rand(min, max) { return min + Math.random() * (max - min); }
+
+  var order = shuffle(photos.map(function (_, i) { return i; }));
+  var shown = new Array(tiles.length);   // photo index currently in each tile
+  var queue = [];                        // photos waiting to fly in
+
+  function nextPhoto() {
+    if (!queue.length) {
+      queue = shuffle(order.filter(function (i) { return shown.indexOf(i) < 0; }));
+    }
+    return queue.shift();
+  }
+
+  function makeImg(idx) {
+    var fig = document.createElement('figure');
+    fig.className = 'pf-photo';
+    var img = document.createElement('img');
+    img.src = photos[idx].src;
+    img.alt = photos[idx].caption || 'Alliance AI Lab';
+    img.decoding = 'async';
+    fig.appendChild(img);
+    var label = [photos[idx].caption, photos[idx].date].filter(Boolean).join(' \u00b7 ');
+    if (label) {
+      var cap = document.createElement('figcaption');
+      cap.textContent = label;
+      fig.appendChild(cap);
+    }
+    return fig;
+  }
+
+  function place(tileIdx, photoIdx, animate) {
+    var tile = tiles[tileIdx];
+    var fig = makeImg(photoIdx);
+    var old = tile.querySelector('.pf-photo');
+    shown[tileIdx] = photoIdx;
+    if (!animate) { tile.appendChild(fig); return; }
+
+    // wait for the picture to be decoded so the tile never flies in empty
+    var img = fig.querySelector('img');
+    var ready = img.decode ? img.decode() : Promise.resolve();
+    ready.catch(function () {}).then(function () { fly(tile, fig, old); });
+  }
+
+  function fly(tile, fig, old) {
+    // start from a random side, tilted and small, then settle into place
+    var side = Math.floor(rand(0, 4));
+    var dx = side === 0 ? -rand(300, 700) : side === 1 ? rand(300, 700) : rand(-200, 200);
+    var dy = side === 2 ? -rand(200, 420) : side === 3 ? rand(200, 420) : rand(-120, 120);
+    fig.style.transform = 'translate(' + dx + 'px,' + dy + 'px) rotate(' + rand(-18, 18) + 'deg) scale(.55)';
+    fig.style.opacity = '0';
+    tile.appendChild(fig);
+    fig.getBoundingClientRect();           // commit the start state
+    fig.classList.add('pf-in');
+    fig.style.transform = '';
+    fig.style.opacity = '';
+
+    if (old) {
+      old.classList.add('pf-out');
+      setTimeout(function () { if (old.parentNode) old.parentNode.removeChild(old); }, 900);
+    }
+  }
+
+  function wave() {
+    var count = Math.min(tiles.length, Math.random() < 0.5 ? 2 : 3);
+    var picks = shuffle(tiles.map(function (_, i) { return i; })).slice(0, count);
+    picks.forEach(function (tileIdx, n) {
+      setTimeout(function () { place(tileIdx, nextPhoto(), true); }, n * 350);
+    });
+  }
+
+  // first fill: distinct photos in every tile
+  var first = shuffle(order.slice());
+  tiles.forEach(function (_, i) { place(i, first[i % first.length], false); });
+
+  if (reduceMotion || photos.length <= tiles.length) return;
+
+  var timer = null, visible = false;
+  function sync() {
+    var run = visible && !document.hidden;
+    if (run && !timer) timer = setInterval(wave, INTERVAL);
+    if (!run && timer) { clearInterval(timer); timer = null; }
+  }
+  new IntersectionObserver(function (entries) {
+    visible = entries[0].isIntersecting; sync();
+  }, { threshold: 0.15 }).observe(root);
+  document.addEventListener('visibilitychange', sync);
+})();
+</script>
+{% endif %}
