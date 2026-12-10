@@ -20,7 +20,7 @@
     {% endfor %}
   ];
   var tiles = Array.prototype.slice.call(root.querySelectorAll('.pf-tile'));
-  var INTERVAL = 3800;            // ms between waves
+  var INTERVAL = 3000;            // ms between waves
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function shuffle(a) {
