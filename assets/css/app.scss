@@ -1313,6 +1313,20 @@ ul.news-list {
   flex: 1;
 }
 
+// Touch devices (phones/tablets) only — narrow desktop windows keep side-by-side
+@media (hover: none) and (pointer: coarse) {
+  .about-us-block {
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+  .about-logo {
+    width: 110px;
+  }
+  .about-text {
+    width: 100%;
+  }
+}
+
 // ═══════════════════════════════════════════════════════
 //  CALLOUTS
 // ═══════════════════════════════════════════════════════
