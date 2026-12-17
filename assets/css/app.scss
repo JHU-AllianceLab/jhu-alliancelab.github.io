@@ -936,6 +936,22 @@ pre {
 }
 
 // ═══════════════════════════════════════════════════════
+//  ROBOT FAMILY BANNER (robots page)
+// ═══════════════════════════════════════════════════════
+.robot-family {
+  border-radius: 12px;
+  overflow: hidden;
+  margin: 0 0 2.5rem;
+  box-shadow: 0 10px 30px rgba(0, 45, 114, .18);
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+}
+
+// ═══════════════════════════════════════════════════════
 //  TEAM CARDS
 // ═══════════════════════════════════════════════════════
 .team-card {
