@@ -49,7 +49,7 @@
     fig.dataset.idx = idx;
     var img = document.createElement('img');
     img.src = photos[idx].src;
-    img.alt = photos[idx].caption || 'Alliance AI Lab';
+    img.alt = photos[idx].caption || 'Alliance Lab';
     img.decoding = 'async';
     fig.appendChild(img);
     var label = [photos[idx].caption, photos[idx].date].filter(Boolean).join(' \u00b7 ');

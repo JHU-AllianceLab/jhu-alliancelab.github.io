@@ -1,9 +1,9 @@
 # Site Settings
-title: 'JHU Alliance AI Lab'
+title: 'JHU Alliance Lab'
 tagline: We develop trustworthy robots that learn and teach.
 email: haimin@cs.jhu.edu
 description: >
-  Alliance AI Lab at Johns Hopkins University
+  Alliance Lab at Johns Hopkins University
 baseurl: ""
 url: "https://alliance-ai.cs.jhu.edu"
 # url: "https://jhu-alliancelab.github.io"

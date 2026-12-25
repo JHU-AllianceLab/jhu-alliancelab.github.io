@@ -1,5 +1,5 @@
 ---
-title: "<span class='accent'>Alliance AI Lab</span>"
+title: "<span class='accent'>Alliance Lab</span>"
 subtitle: "<span class='accent'>We work on the algorithmic foundations of learning and interaction for <span class='secondary-accent'>safety-assured</span> and <span class='secondary-accent'>collaborative</span> embodied AI systems.</span>"
 layout: page
 show_sidebar: false
@@ -14,9 +14,9 @@ home: true
 
 # About Us
 <div class="about-us-block">
-  <img src="{{ site.baseurl }}/img/alliance-logo.png" alt="Alliance AI Lab logo" class="about-logo">
+  <img src="{{ site.baseurl }}/img/alliance-logo.png" alt="Alliance Lab logo" class="about-logo">
   <div class="about-text" markdown="1">
-Welcome to the Alliance (Algorithmic Learning and Interaction for Assured & Collaborative Embodied) AI Lab at Johns Hopkins University! Our mission is to enable <span style="color: var(--link); font-weight: 600;">human-centered embodied AI systems</span> that are scalable, verifiable, and trustworthy in real-world settings. Towards this goal, we work on new algorithms, theorems, and systems, drawing on principles from dynamic game theory, reinforcement learning, foundation models, and control-theoretic safety. <span style="color: var(--link); font-weight: 600;">We envision a future where humans and robots learn and grow together.</span>
+Welcome to the Alliance (Algorithmic Learning and Interaction for Assured & Collaborative Embodied AI) Lab at Johns Hopkins University! Our mission is to enable <span style="color: var(--link); font-weight: 600;">human-centered embodied AI systems</span> that are scalable, verifiable, and trustworthy in real-world settings. Towards this goal, we work on new algorithms, theorems, and systems, drawing on principles from dynamic game theory, reinforcement learning, foundation models, and control-theoretic safety. <span style="color: var(--link); font-weight: 600;">We envision a future where humans and robots learn and grow together.</span>
 
 
 We are proud to be part of the [Data Science and AI Institute](https://ai.jhu.edu/), [Laboratory for Computational Sensing and Robotics](https://lcsr.jhu.edu/), and [Institute for Assured Autonomy](https://iaa.jhu.edu/) at [Johns Hopkins University](https://www.jhu.edu).

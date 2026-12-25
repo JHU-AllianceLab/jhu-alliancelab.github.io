@@ -47,7 +47,7 @@ Office: Malone 327 <br>
 
 
 ## Lab Location
-**Alliance AI Lab**  
+**Alliance Lab**  
 Malone Hall G61 <br>
 Department of Computer Science <br>
 Johns Hopkins University <br>
